@@ -1,0 +1,50 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260622030147
+Username: DESKTOP-RQJVMU7\RC
+RunAs User: DESKTOP-RQJVMU7\RC
+Configuration Name: 
+Machine: DESKTOP-RQJVMU7 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 38620
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\Step_5_log.txt
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) $body = '{"message":"What courses for a 10th-pass girl in Santacruz West?","session_id":"test-1"}'
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) Invoke-RestMethod -Uri "http://localhost:8000/chat" -Method Post -ContentType "application/json" -Body $body | ConvertTo-Json -Depth 5
+{
+    "answer":  "Students who have completed the 10th standard in Santacruzâ¯West can consider a range of postâsecondary courses that build on their SSC qualification. The available pathways include:\n\n- **Higherâsecondary (11thâ12th) education** â a twoâyear stream that prepares for university entry or further professional studies.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n- **Industrial Training Institute (ITI) programmes** â shortâterm (typically 1â2â¯years) vocational courses in trades such as electrician, fitter, mechanic, or computer operator.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n- **Polytechnic diplomas** â threeâyear diploma courses in engineering, technology, or applied sciences, offering a steppingâstone to higherâtechnical education.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n- **Vocational education and Skill India programmes** â certificateâlevel training in sectors like hospitality, retail, logistics, security services, or customer support, often linked to certification and job placement.â¯[saksham_livelihood_pathways_ssc_10th_pass_ch02]  \n- **Apprenticeships** â onâtheâjob training combined with classroom instruction, allowing a direct entry into trades and manufacturing roles while earning a stipend.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n\nThese options are recognised nationwide and are applicable to residents of Santacruzâ¯West, enabling the learner to choose a route that matches her interests, financial situation, and career goals.\n\n**Recommendation only â a Saksham counsellor must confirm before any action.**",
+    "sources":  [
+                    "H-West Territory Profile (internal); Saksham Analytics SOP v2.0 (internal)",
+                    "Ministry of Skill Development \u0026 Entrepreneurship (msde.gov.in); bharatskills.gov.in (DGT/ITI)",
+                    "sakshamskillsurvey.org; Saksham launch coverage (Tribune / The Wire, Mar 2026); H-West Territory Profile (internal)",
+                    "Saksham launch coverage (Tribune / The Wire / Drishti IAS, Mar 2026); sakshamskillsurvey.org",
+                    "National Career Service, Govt of India (ncs.gov.in); Ministry of Skill Development \u0026 Entrepreneurship (msde.gov.in)"
+                ],
+    "grounded":  true,
+    "language":  "en",
+    "reasoning":  "Students who have completed the 10th standard in Santacruzâ¯West can consider a range of postâsecondary courses that build on their SSC qualification. The available pathways include:\n\n- **Higherâsecondary (11thâ12th) education** â a twoâyear stream that prepares for university entry or further professional studies.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n- **Industrial Training Institute (ITI) programmes** â shortâterm (typically 1â2â¯years) vocational courses in trades such as electrician, fitter, mechanic, or computer operator.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n- **Polytechnic diplomas** â threeâyear diploma courses in engineering, technology, or applied sciences, offering a steppingâstone to higherâtechnical education.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n- **Vocational education and Skill India programmes** â certificateâlevel training in sectors like hospitality, retail, logistics, security services, or customer support, often linked to certification and job placement.â¯[saksham_livelihood_pathways_ssc_10th_pass_ch02]  \n- **Apprenticeships** â onâtheâjob training combined with classroom instruction, allowing a direct entry into trades and manufacturing roles while earning a stipend.â¯[saksham_eval_career_guidance_after_10th_ch09]  \n\nThese options are recognised nationwide and are applicable to residents of Santacruzâ¯West, enabling the learner to choose a route that matches her interests, financial situation, and career goals.\n\n**Recommendation only â a Saksham counsellor must confirm before any action.**",
+    "check":  {
+                  "grounded":  true,
+                  "unsupported":  [
+
+                                  ],
+                  "score":  1.0
+              },
+    "session_id":  "test-1"
+}
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260622030251
+**********************

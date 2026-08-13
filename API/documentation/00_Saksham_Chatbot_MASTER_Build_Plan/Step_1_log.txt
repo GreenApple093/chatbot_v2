@@ -1,0 +1,51 @@
+PS C:\Users\RC\Desktop\API> cd C:\Users\RC\Desktop\API\saksham-chat
+PS C:\Users\RC\Desktop\API\saksham-chat> npx create-next-app@latest . --ts --app --tailwind --eslint --no-src-dir --import-alias "@/*"
+Need to install the following packages:
+create-next-app@16.2.9
+Ok to proceed? (y) y
+Using defaults for unprovided options:
+  --no-react-compiler     No React Compiler (use --react-compiler for React Compiler)
+  --agents-md             AGENTS.md (use --no-agents-md for No AGENTS.md)
+Creating a new Next.js app in C:\Users\RC\Desktop\API\saksham-chat.
+Using npm.
+Initializing project with template: app-tw
+Installing dependencies:
+- next
+- react
+- react-dom
+Installing devDependencies:
+- @tailwindcss/postcss
+- @types/node
+- @types/react
+- @types/react-dom
+- eslint
+- eslint-config-next
+- tailwindcss
+- typescript
+added 361 packages, and audited 362 packages in 2m
+145 packages are looking for funding
+  run `npm fund` for details
+2 moderate severity vulnerabilities
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+Run `npm audit` for details.
+PS C:\Users\RC\Desktop\API\saksham-chat> dir
+Success! Created saksham-chat at C:\Users\RC\Desktop\API\saksham-chat
+    Directory: C:\Users\RC\Desktop\API\saksham-chat
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         6/29/2026   6:38 PM                .next
+d-----         6/29/2026   6:37 PM                app
+d-----         6/29/2026   6:38 PM                node_modules
+d-----         6/29/2026   6:37 PM                public
+-a----         6/29/2026   6:37 PM            480 .gitignore
+-a----         6/29/2026   6:38 PM            327 AGENTS.md
+-a----         6/29/2026   6:38 PM             11 CLAUDE.md
+-a----         6/29/2026   6:37 PM            465 eslint.config.mjs
+-a----         6/29/2026   6:37 PM            247 next-env.d.ts
+-a----         6/29/2026   6:37 PM            133 next.config.ts
+-a----         6/29/2026   6:38 PM         232634 package-lock.json
+-a----         6/29/2026   6:37 PM            535 package.json
+-a----         6/29/2026   6:37 PM             94 postcss.config.mjs
+-a----         6/29/2026   6:37 PM           1450 README.md
+-a----         6/29/2026   6:37 PM            666 tsconfig.json

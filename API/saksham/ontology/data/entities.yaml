@@ -1,0 +1,261 @@
+# =============================================================================
+# Saksham Ontology — entities.yaml (v0.1)
+# Source of truth: Saksham_Intelligence_Ontology_v0_2 §3.1 (Primary Entities)
+# Column names verified against saksham_db_column_names.xlsx on 12 Jul 2026.
+# Attribute lists are the analytically load-bearing subset, not every column.
+# =============================================================================
+version: 0.1
+
+entities:
+
+  candidate:
+    description: >
+      An individual enumerated in the Saksham household survey. Unit of
+      analysis for most livelihood questions.
+    primary_source: aurora.tbl_analytics_dataset_dev
+    id_field: candidate_id
+    attributes:
+      age:                    {column: age_calculated}
+      age_group:              {column: age_group}
+      gender:                 {column: gender_clean}
+      education:              {column: highest_education_normalised}
+      employment_status:      {column: employment_status_normalised}
+      employment_group:       {column: employment_group}          # 5 standard groups
+      current_job_role:       {column: job_role_normalised}
+      monthly_income:         {column: income_clean}
+      aspirational_income:    {column: aspirational_income_clean}
+      aspiration_multiplier:  {column: aspiration_multiplier}
+      aspiration_mismatch:    {column: aspiration_mismatch_level}
+      min_income_required:    {column: minimum_monthly_income_required}
+      surplus_deficit:        {column: monthly_surplus_deficit}
+      financial_constraint:   {column: financial_constraint_level}
+      financial_situation:    {column: financial_situation_label}
+      skills:                 {column: work_related_skills_normalised, multiselect: true}
+      skill_count:            {column: total_identified_skills}
+      skill_certificate:      {column: any_skill_certificate}
+      schemes_availed:        {column: govt_schemes_availed_normalised, multiselect: true}
+      preferred_sectors:      {column: preferred_sectors_normalised, multiselect: true}
+      preferred_job_roles:    {column: preferred_job_roles_normalised, multiselect: true}
+      willing_to_join_course: {column: willing_to_join_new_courses}
+      weekly_learning_time:   {column: weekly_time_available_for_learning}
+      barriers_to_courses:    {column: barriers_to_enrolling_in_course_normalised, multiselect: true}
+      job_access_challenges:  {column: job_access_challenges_normalised, multiselect: true}
+      barrier_cluster:        {column: barrier_cluster_label}
+      digital_tier:           {column: digital_readiness_tier}
+      digital_tool_count:     {column: digital_tool_count}
+      digital_tools:          {column: digital_tools_normalised, multiselect: true}
+      disability:             {column: disability_normalised}
+      job_readiness_score:    {column: job_readiness_score, model_derived: true}
+      job_readiness_label:    {column: job_readiness_label, model_derived: true}
+      gig_readiness_score:    {column: gig_readiness_score, model_derived: true}
+      gig_readiness_label:    {column: gig_readiness_label, model_derived: true}
+      practical_skill_readiness: {column: practical_skill_readiness_label, model_derived: true}
+      recommended_courses:    {column: recommended_courses, model_derived: true}
+      recommended_schemes:    {column: recommended_schemes, model_derived: true}
+      work_range_km:          {column: work_range_km}
+      training_range_km:      {column: training_range_km}
+      travel_willingness:     {column: how_far_willing_to_travel}
+      relocation_readiness:   {column: relocation_readiness}
+      local_proximity_need:   {column: local_proximity_need}
+      residence_years:        {column: residence_duration_years}
+      unemployment_months:    {column: unemployment_duration_months}
+      experience_months:      {column: total_experience_months}
+      territory:              {column: territory_name}            # "Territory 1".."Territory 108"
+      locality:               {column: imputed_locality_name}
+      household_id:           {column: household_id}
+      job_urgency:            {column: job_urgency}
+    pii_columns:
+      # NEVER selected, aggregated over only. Constitution P1/P3/P7.
+      [name, name_clean, contact_number, date_of_birth, dob_parsed,
+       house_number_and_name, street_and_locality_name, latitude, longitude,
+       latitude_clean, longitude_clean, employer_premise_number_and_name,
+       proof_of_document]
+
+  household:
+    description: A residential unit surveyed in Saksham; contains one or more candidates.
+    primary_source: aurora.tbl_analytics_dataset_dev
+    id_field: household_id
+    attributes:
+      household_type:      {column: household_type_normalised}   # Chawl/SRA/Slum/Apartment...
+      members_18_40:       {column: members_age_18_to_40}
+      avg_monthly_income:  {column: average_monthly_income}
+      pincode:             {column: pincode}
+      hqs_score:           {column: hqs_score}
+    pii_columns: [house_number_and_name, street_and_locality_name, latitude, longitude]
+
+  territory:
+    description: >
+      Named geographic unit inside H/West Ward.
+      Hierarchy: Region > Master Locality > Chawl or Society (ontology §3.3).
+      Canonical names + aliases live in ontology/data/gazetteer.json (Step 2).
+    primary_sources:
+      - aurora.tbl_analytics_area_insights_dev     # locality-level rollups
+      - parquet.territory_profiles                 # 108 territory profiles (Component 1)
+      - ontology/data/gazetteer.json               # canonical names + aliases
+    id_field: locality
+    attributes:
+      region:                    {column: region}
+      candidates_surveyed:       {column: candidates_surveyed}
+      employment_distribution:   {column: employment_group_distribution}
+      top_roles:                 {column: top_3_preferred_roles}
+      top_sectors:               {column: top_3_preferred_sectors}
+      mean_digital_tier:         {column: mean_digital_tier}
+      mean_skill_readiness:      {column: mean_skill_readiness_score}
+      pct_high_job_readiness:    {column: pct_high_or_very_high_job_readiness}
+      pct_financial_constraint:  {column: pct_critical_or_marginal_financial_constraint}
+      common_barrier_cluster:    {column: most_common_barrier_cluster}
+      common_aspiration_mismatch: {column: most_common_aspiration_mismatch}
+      area_insight:              {column: area_insight}
+      notable_points:            {column: notable_points}
+      # Model-derived predictions ALREADY in the table — citable at tier G2:
+      predicted_coverage_gap_risk:      {column: predicted_coverage_gap_risk, model_derived: true}
+      predicted_training_uptake_rate:   {column: predicted_training_uptake_rate, model_derived: true}
+      predicted_intervention_priority:  {column: predicted_employment_intervention_priority, model_derived: true}
+      predicted_data_reliability:       {column: predicted_data_reliability, model_derived: true}
+    profile_attributes:   # from territory_profiles.parquet (per-territory, T1–T108)
+      [territory_id, locality, sub_ward, settlement_type, pop_2023, n_surveyed,
+       emp_salaried, emp_self_employed, emp_unemployed, emp_daily_wage,
+       emp_student, emp_homemaker, edu_postgrad, edu_grad_ug,
+       age_18_24, age_25_29, age_30_34, age_35_39, age_40_49,
+       travel_le15min, travel_15_30min, entry_point, best_timing]
+    privacy_rule: "n_surveyed < 30 territories return masked profiles (Component 1)."
+
+  employer:
+    description: Organisation that hires from H/West or plausibly could.
+    primary_source: aurora.tbl_employers_cleaned_dev
+    id_field: employer_id
+    attributes:
+      name:                 {column: establishment_name_clean}
+      sector:               {column: primary_sector_clean}
+      organisation_type:    {column: organisation_type_clean}
+      workforce:            {column: total_workforce_parsed}
+      wage_band:            {column: typical_monthly_wage}
+      hires_last_12m:       {column: total_hires_last_12_months_parsed}
+      hires_by_age_band:    {column: hires_by_age_band}
+      role_level_hired:     {column: role_level_hired_most}
+      critical_skills:      {column: critical_skills, multiselect: true}
+      hiring_constraints:   {column: hiring_constraints, multiselect: true}
+      new_hire_gaps:        {column: new_hire_gaps, multiselect: true}
+      vacancies:            {column: vacancy_grid_clean}
+      upcoming_vacancies:   {column: upcoming_vacancies}
+      hiring_trend:         {column: expected_hiring_trend_clean}
+      leaving_reasons:      {column: common_reasons_for_leaving, multiselect: true}   # retention evidence
+      internal_training:    {column: internal_training}
+      days_to_independence: {column: days_to_independence_parsed}
+      part_time_flexible:   {column: part_time_flexible}
+      women_pwd_percent:    {column: women_pwd_percent_parsed}
+      engage_institutes:    {column: willing_to_engage_institutes}
+      eqi_score:            {column: employer_quality_index, model_derived: true}
+      eqi_tier:             {column: eqi_tier, model_derived: true}
+      near_street:          {column: near_hwest_street_clean}
+    pii_columns:
+      [respondent_name, respondent_first_name, respondent_middle_name,
+       respondent_last_name, respondent_first_name_clean,
+       respondent_middle_name_clean, respondent_last_name_clean,
+       email, email_clean, contact_number, contact_number_clean, gst_number,
+       gst_number_clean]
+
+  institution:
+    description: Skilling provider, college, ITI, or educational body serving H/West.
+    primary_source: aurora.tbl_institutes_cleaned_dev
+    id_field: institute_id
+    attributes:
+      name:                 {column: institute_name}
+      ownership_type:       {column: ownership_type}
+      locality:             {column: locality}
+      years_operating:      {column: years_operating_category}
+      facilities:           {column: facilities, multiselect: true}
+      course_name:          {column: course_name}
+      course_duration_wk:   {column: course_duration_weeks}
+      target_job_roles:     {column: primary_job_roles, multiselect: true}
+      delivery_modes:       {column: delivery_modes, multiselect: true}
+      batch_size:           {column: batch_size_category}
+      practical_share:      {column: practical_share_category}
+      completion_rate:      {column: completion_rate_category}
+      placement_rate:       {column: placement_rate_category, caveat: self_reported_upward_bias}
+      placement_method:     {column: placement_method}
+      time_to_placement:    {column: time_to_placement}
+      key_employers:        {column: key_employers, multiselect: true}
+      employer_engagement:  {column: employer_engagement}
+      learner_constraints:  {column: learner_constraints, multiselect: true}
+      workplace_readiness:  {column: workplace_readiness_score}
+      trainer_qualification: {column: trainer_qualification}
+      iqi_score:            {column: institute_quality_index, model_derived: true}
+      iqi_tier:             {column: iqi_tier_label, model_derived: true}
+    pii_columns:
+      [respondent_name, designation, contact_number, email,
+       street_address, latitude, longitude]
+
+  skill:
+    description: A discrete capability, NSDC-aligned where possible.
+    primary_sources:
+      - candidate.skills / candidate.preferred_job_roles (normalised multiselects)
+      - employer.critical_skills / employer.new_hire_gaps
+      - institution.target_job_roles
+    notes: >
+      No standalone skill table exists yet. The engine treats skills as the
+      shared vocabulary across the three normalised columns above; the skill
+      adjacency graph lives in relations.yaml (proxy_map + adjacency entries).
+
+  job_role:
+    description: A hireable role family (Saksham role-family collapse).
+    primary_sources:
+      - candidate.preferred_job_roles / candidate.current_job_role
+      - employer.vacancies / employer.role_level_hired
+      - institution.target_job_roles
+    top_families_snapshot:   # Tier A, Snapshot §6.5–6.6 — for grounding checks
+      [Customer Service / Care, Office Assistant / Admin,
+       Sales Executive / Salesperson, Retail / Store Assistant,
+       Accountant / Accounts, Teacher / Tutor, Driver, Cook / Chef,
+       Telecaller / Call Centre, Technician / Repair, Housekeeping,
+       Delivery Executive]
+
+  sector:
+    description: NSDC 38-sector taxonomy used across all three surveys.
+    primary_sources:
+      - candidate.preferred_sectors
+      - employer.sector
+      - institution (sector multiselect)
+    canonical_top:   # Tier A, Snapshot §6.4 resident demand order
+      [Retail, BFSI, Tourism & Hospitality, IT-ITeS, Construction,
+       Food Processing, Beauty & Wellness, Apparel, Textile,
+       Electronics & Hardware, Media & Entertainment, Banking, Leather]
+
+  course:
+    description: A specific offering (skill course / apprenticeship / upskilling).
+    primary_sources:
+      - institution.course_name (+ duration, delivery, placement fields)
+      - candidate.recommended_courses (model-derived)
+
+  scheme:
+    description: Government welfare / subsidy / livelihood support instrument.
+    primary_source: parquet.schemes    # 40 schemes, GET /schemes
+    id_field: scheme_id
+    attributes:
+      name:            {column: scheme___platform}
+      need_category:   {column: need_category}
+      level:           {column: level}                 # National / State
+      eligibility:     {column: eligibility_brief}
+      provides:        {column: what_the_scheme_provides}
+      beneficiaries:   {column: primary_beneficiaries}
+      min_age:         {column: min_age}
+      max_age:         {column: max_age}
+      income_cap:      {column: annual_family_income_cap_rs, type: string_mixed}
+      domicile_mh:     {column: mh_domicile_required}
+      status:          {column: scheme_status}
+      last_verified:   {column: last_verified}
+
+  cohort:
+    description: >
+      Any grouping of candidates by shared attributes (women 18–25, PwD,
+      homemakers, unemployed job-seekers, informal workers...). A cohort is a
+      filter expression over candidate attributes, not a table.
+    common_definitions:
+      women:               {gender: Female}
+      youth:               {age_group: ["18 to 25", "26 to 30"]}
+      homemakers:          {employment_group: "Homemaker / unpaid care"}
+      job_seekers:         {employment_group: "Unemployed - actively seeking work"}
+      pwd:                 {disability: not_null}
+      scheme_underserved:  {job_seekers: true, willing_to_join_course: "Yes",
+                            schemes_availed: none, skill_certificate: "No"}
+      financially_strained: {financial_constraint: ["Critical", "Marginal"]}

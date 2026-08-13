@@ -1,0 +1,132 @@
+# =============================================================================
+# Saksham Ontology — doc_tiers.yaml (v0.1)
+# Source: Intelligence Ontology v0.2 §4 (Knowledge Base Ontology).
+# Registry of every knowledge source with its tier, authority, and retrieval
+# rule. The theme->tier mapping for the 251 existing chunks is finalised in
+# Step 3 once the dump shows the actual `theme` values in knowledge_base.jsonl.
+# =============================================================================
+version: 0.1
+
+tier_definitions:
+  A: {name: Finalised Outputs,        rule: checked FIRST for any Insight/Recommendation intent — if it answers, quote it and stop, authority: highest_canonical_citable}
+  B: {name: Analytical Models & Logic, rule: invoked when a computed answer is needed over the base, authority: high_declare_model_version}
+  C: {name: Territory & Demographic Profiles, rule: consulted whenever a place or cohort is mentioned, BEFORE any analytical step, authority: high_for_mapping_not_livelihood_claims}
+  D: {name: Domain Knowledge & Best Practices, rule: consulted for Recommendation intents and enrichment, authority: medium_cite_source}
+  E: {name: Internal Reference,       rule: ambient context — shapes reasoning and tone, never cited, authority: directive_not_evidentiary}
+
+registry:
+
+  # ---- Tier A — Finalised Outputs -------------------------------------------
+  - doc_id: snapshot_milestone_mar_jun_26
+    title: Saksham Snapshot Report (Milestone 4, Mar-Jun 26)
+    tier: A
+    as_of: "2026-06-24"
+    entity_coverage: [candidate, cohort, territory, employer, institution, sector, job_role]
+    intent_affinity: [DSC, CMP, EXP, RCM]
+    authority_note: >
+      Resident census = representative; employer (365/88 scored) and institute
+      (54/48 scored) streams are self-selected samples — never extrapolate to
+      ward-wide employer/institute claims. Financial-position bands describe
+      the EMPLOYED cohort only. Main-reason-not-working ~99% blank — no causal
+      claims about why residents are out of work.
+    status: to_ingest_step_3   # ~30 chunks into knowledge_base.jsonl
+
+  - doc_id: collector_snapshot_2026_07_07
+    title: Saksham Impact Snapshot for the District Collector (7 Jul 2026)
+    tier: A
+    as_of: "2026-07-07"
+    entity_coverage: [candidate, cohort, employer]
+    intent_affinity: [DSC, RCM]
+    authority_note: >
+      NEWEST headline base: 59,824 households / 44,982 candidates / 37,314
+      skilling-eligible / 5,887 (13.1%) unemployed-seeking / 142 hiring
+      outcomes. SUPERSEDES Milestone headline counts (50,200 / 30,558) for
+      "how many" questions; deep analytical findings still cite the Milestone
+      analytical base. ~26,000 interest figure is provisional.
+    precedence: supersedes snapshot_milestone_mar_jun_26 for headline coverage
+    status: to_ingest_step_3   # ~12 chunks
+
+  - doc_id: eqi_iqi_packs
+    title: EQI / RDS and IQI scoring packs (Milestone 4 mapping deliverables)
+    tier: A
+    entity_coverage: [employer, institution]
+    status: partially_in_db    # scores live as columns; narrative not chunked
+
+  # ---- Tier B — Analytical Models -------------------------------------------
+  - doc_id: stored_area_predictions
+    title: Stored model outputs in tbl_analytics_area_insights_dev
+    tier: B
+    fields: [predicted_coverage_gap_risk, predicted_training_uptake_rate,
+             predicted_employment_intervention_priority, predicted_data_reliability]
+    citation_form: "Saksham area model outputs (components column shows how_it_is_done)"
+    status: LIVE — citable G2 today
+
+  - doc_id: candidate_derived_scores
+    title: Candidate-level derived analytics (Sets 4 of pipeline)
+    tier: B
+    fields: [job_readiness_score, gig_readiness_score, practical_skill_readiness_score,
+             financial_constraint_level, digital_readiness_tier, recommended_courses,
+             recommended_schemes, aspiration_mismatch_level]
+    status: LIVE — citable G2 today
+
+  - doc_id: matching_engine
+    title: Candidate Matching Engine L1 (jobs) / L2 (courses)
+    tier: B
+    status: NOT_BUILT (roadmap 2C/2D)
+    fallback: LLM reasoning over retrieved fields, tagged I1 never G2 (Reasoning Chain Annexure)
+
+  - doc_id: retention_model
+    title: Retention Model
+    tier: B
+    status: NOT_BUILT (roadmap 2C/2D)
+    fallback: proxy_map retention_risk chain, tagged I1
+
+  # ---- Tier C — Territory & Demographic Profiles ----------------------------
+  - doc_id: territory_profiles_parquet
+    title: H/West Territory Profiles (108 territories, T1-T108)
+    tier: C
+    source: data/territory_profiles.parquet + GET /territory/{code}
+    privacy: n_surveyed < 30 -> masked (17 territories)
+
+  - doc_id: area_insights_table
+    title: tbl_analytics_area_insights_dev (locality rollups)
+    tier: C
+    source: GET /db/area/{locality}
+
+  - doc_id: gazetteer
+    title: Territory gazetteer (canonical names + aliases + hierarchy)
+    tier: C
+    source: ontology/data/gazetteer.json
+    status: built_in_step_2
+
+  # ---- Tier D — Domain Knowledge & Best Practices ---------------------------
+  - doc_id: scheme_knowledge_base
+    title: Scheme Knowledge Base (40 schemes)
+    tier: D
+    source: data/schemes.parquet + GET /schemes
+    freshness_field: last_verified   # check before recommending action (§10.4)
+
+  - doc_id: external_knowledge_chunks
+    title: External knowledge chunk themes (part of the 251 chunks)
+    tier: D
+    source: knowledge/knowledge_base.jsonl
+    mapping: theme->tier map finalised in Step 3 after dump shows theme values
+
+  # ---- Tier E — Internal Reference ------------------------------------------
+  - doc_id: constitution_v1
+    title: Saksham AI Constitution & Guardrails
+    tier: E
+    source: gateway/config/constitution_v1.md
+    note: governs behaviour; never cited as evidence
+
+  - doc_id: ontology_v0_2
+    title: Saksham Intelligence Ontology v0.2
+    tier: E
+    note: this engine IS its implementation
+
+chunk_metadata_schema:   # v0.2 §4.2 — applied to new chunks from Step 3 onward
+  required: [chunk_id, text, source, tier, as_of, entity_coverage, intent_affinity]
+  optional: [territory_coverage, authority_note, citation_form, expiry_date]
+  precedence_rule: >
+    When two Tier A chunks answer the same question, the newer as_of wins;
+    the older is cited as historical context only.

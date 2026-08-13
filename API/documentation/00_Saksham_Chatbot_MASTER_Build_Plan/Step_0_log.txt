@@ -1,0 +1,18 @@
+window1:[INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)]
+window2:[←[32mLiteLLM: Proxy initialized with Config, Set models:←[0m
+←[32m    saksham-fast←[0m
+←[32m    saksham-smart←[0m
+←[32m    saksham-judge←[0m
+{"message": "Application startup complete.", "level": "INFO", "timestamp": "2026-06-29T18:28:15.132041", "component": "uvicorn.error", "logger": "on.py:62"}
+{"message": "Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)", "level": "INFO", "timestamp": "2026-06-29T18:28:15.134046", "color_message": "Uvicorn running on \u001b[1m%s://%s:%d\u001b[0m (Press CTRL+C to quit)", "component": "uvicorn.error", "logger": "server.py:224"}]
+window3:[←[32mINFO←[0m:     Uvicorn running on ←[1mhttp://0.0.0.0:8000←[0m (Press CTRL+C to quit)]
+window4:[PS C:\Users\RC> cd Desktop\API
+PS C:\Users\RC\Desktop\API> node --version
+v20.19.5
+PS C:\Users\RC\Desktop\API> npm --version
+10.8.2
+PS C:\Users\RC\Desktop\API> mkdir saksham-chat
+    Directory: C:\Users\RC\Desktop\API
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         6/29/2026   6:31 PM                saksham-chat]

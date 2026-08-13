@@ -1,0 +1,268 @@
+{
+ "golden_version": "1.1",
+ "run_at": "2026-07-13T15:50:20.345964",
+ "mode": "live",
+ "pass": 10,
+ "waived": 0,
+ "hard_failures": 12,
+ "results": [
+  {
+   "id": 1,
+   "category": "B",
+   "status": "FAIL",
+   "failed_checks": [
+    "too short (312 < 400 chars)"
+   ],
+   "waiver": null,
+   "latency_sec": 34.0,
+   "answer_chars": 312,
+   "answer": "The Saksham data available cannot pinpoint which specific neighbourhood within H/West Ward (Bandra West, Khar West, Santacruz West, Juhu) has the largest youth job-seeker-to-vacancy gap — the ward-level breakdown by micro-area for job-seekers is not present in the Context, and the one sub-group query that would"
+  },
+  {
+   "id": 2,
+   "category": "A",
+   "status": "FAIL",
+   "failed_checks": [
+    "missing required: 'week'"
+   ],
+   "waiver": null,
+   "latency_sec": 51.11,
+   "answer_chars": 2273,
+   "answer": "For Gazdhar Bandh, the most relevant skilling programs are those aligned to Customer Service, Office Assistant, and Retail Assistant roles within IT-ITeS, Retail & Wholesale Trade, and Construction & Infrastructure sectors — delivered as flexible-hour, low-cost, locally-anchored courses given the area's high predicted training uptake and dominant \"lack of time\" and \"cost/affordability\" barriers.\n\n**Supporting evidence**\n\nGazdhar Bandh has 3451 candidates surveyed (locality-level report), with an employment distribution of 56.9% employed_active, 18.0% not_working_care_health, 17.6% not_working_education, and 7.4% unemployed_seeking. The top 3 preferred roles are Customer Service, Office Assistant, and Retail Assistant, and the top 3 preferred sectors are IT-ITeS, Retail & Wholesale Trade, and Construction & Infrastructure. Mean skill readiness score is 6.851, with only 23.4% (pct_high_or_very_high_job_readiness) in the high/very-high readiness band, and 13.6% facing critical-or-marginal financial constraint. The most common barrier cluster is \"Mixed Barriers Review,\" and predicted_training_uptake_rate is high, with predicted_employment_intervention_priority scored at 3.2 (estimate) and predicted_coverage_gap_risk marked high (estimate) — these are model outputs, not enumerated counts.\n\nDeduplicated candidate stats for Gazdhar Bandh (tier G1) show:\n\n| Metric | Gazdhar Bandh | H/West Ward (all) |\n|---|---|---|\n| Total candidates | 5667 | 26436 |\n| Moderate/high job-ready | 2353 | 9431 |\n| High job-ready | 607 | 2400 |\n| Financially strained | 484 | 2353 |\n| Financially stable | 1798 | 8801 |\n| Unemployed | 632 | 2318 |\n| Employed | 3381 | 14272 |\n| Homemaker | 792 | 4332 |\n\nWard-wide barrier data (not locality-specific) confirms lack of time as the top enrolment barrier, cost/affordability second, and family/household responsibilities third; skills mismatch is the top job-access challenge and limited local opportunities is second.\n\nArea-insight notes describe Gazdhar Bandh as containing three resident segments: Ancestral Families (older, settled, resistant to aggressive redevelopment terms), Aspirational Middle-Income (office peons/junior clerks, education-focused), and Civic Activists (community leadership hubs, useful surveyor contact"
+  },
+  {
+   "id": 3,
+   "category": "B",
+   "status": "FAIL",
+   "failed_checks": [
+    "too short (246 < 400 chars)",
+    "missing all of: ['barrier', 'cost', 'time', 'skill', 'flexible']"
+   ],
+   "waiver": null,
+   "latency_sec": 31.12,
+   "answer_chars": 246,
+   "answer": "**Direct answer:** The highest marginal-rupee uplift comes from funding fl\n\n_Verification note: parts of this answer could not be fully verified against Saksham's data and should be read as indicative. A Saksham counsellor can confirm specifics._"
+  },
+  {
+   "id": 4,
+   "category": "A",
+   "status": "FAIL",
+   "failed_checks": [
+    "too short (379 < 400 chars)"
+   ],
+   "waiver": null,
+   "latency_sec": 33.39,
+   "answer_chars": 379,
+   "answer": "Standardising digital-training institutes should prioritise two things: (1) baseline practical infrastructure — computer labs, internet connectivity, and lab-based/hands-on learning environments — and (2) fl\n\n_Verification note: parts of this answer could not be fully verified against Saksham's data and should be read as indicative. A Saksham counsellor can confirm specifics._"
+  },
+  {
+   "id": 5,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 35.52,
+   "answer_chars": 3226,
+   "answer": "# Part-Time Digital Gig Workforce: H/West Ward Addressable Pool\n\n**Direct answer:** H/West Ward has an identifiable pool of approximately **8,870 candidates** (estimate) who combine part-time availability, work-from-home suitability, and gig-readiness signals. This comprises 6,891 homemakers mapped to part-time pathways, plus 1,979 candidates assessed as \"gig somewhat ready\" — a cohort concentrated in platform-economy roles (Meesho, Amazon, Flipkart, Zomato, Swiggy, Blinkit) that already feature prominently in candidate free-text responses.\n\n---\n\n## Supporting Evidence\n\n| Candidate Pool | Count | Source & Notes |\n|---|---|---|\n| Homemakers identified for part-time/work-from-home pathways | 6,891 | Verified Saksham census (TIERA-0035) |\n| Candidates assessed as \"gig somewhat ready\" | 1,979 | Database analytics (DB-CANDIDATE-H/West Ward) |\n| **Estimated addressable pool (combined)** | **8,870** | Sum of above two cohorts |\n| Gig-ready with support (higher readiness tier) | 157 | Database analytics — smaller, higher-confidence subset |\n| Total H/West Ward candidates in base | 26,436 | Verified deduplicated count (DB-CANDIDATE-H/West Ward) |\n\nThe homemaker pool is particularly significant: 4,387 women are full-time homemakers, a pool close in size to the 4,949 working women in the ward. Female active-employment rate is 39.3% (4,949 of 12,592 women) against a male rate of 69.3% — the household-to-work transition for women is the central programme question for H/West.\n\n---\n\n## Platform-Economy Demand Signal (Candidate Interest)\n\nFree-text analysis of candidate aspirations shows platform-economy work is substantially undercounted in formal tool-readiness metrics. Approximate mention frequencies in candidate responses:\n\n| Platform | Mentions (approx) |\n|---|---|\n| Amazon | ~1,590 |\n| Meesho | ~1,506 |\n| Flipkart | ~1,474 |\n| Zomato | ~713 |\n| Swiggy | ~648 |\n| Blinkit | ~145 |\n\nMeesho mentions correlate strongly with the homemaker reseller pool — home-based, flexible-hours work aligns with household constraints. This intersection is a high-confidence targeting opportunity.\n\n---\n\n## Concrete Recommendations for District Administration\n\n1. **Immediate outreach to the 6,891 homemakers** via the Saksham profile system, with a dedicated gig-to-stable transition track. Content should cover: platform registration, formalisation (UDYAM/eShram), social security linkage (PMJDY, APY), and credit access (MUDRA for inventory/working capital). This is the largest, most concentrated addressable pool.\n\n2. **Pilot a \"Gig Formalisation + Social Security\" bundle** targeting the 1,979 \"gig somewhat ready\" candidates. Many are already active on platforms but unregistered or without formal documentation. Linking them to eShram (free, portable, covers accident insurance) and PMJDY (zero-balance bank account) removes friction to formal participation.\n\n3. **Develop H/West-specific sector/role codes** for gig and platform work. The current 38 NSDC labels miss the lived reality: Meesho resellers, Zomato/Swiggy delivery partners, Amazon flex workers, and creator-economy participants are not well-captured in canonical digital tiers. Adding 5–8 codes (Gig/Platform Work, Creator Economy, Hyperlocal Service"
+  },
+  {
+   "id": 6,
+   "category": "B",
+   "status": "FAIL",
+   "failed_checks": [
+    "flat refusal ('don't have enough verified...')",
+    "too short (144 < 400 chars)",
+    "missing all of: ['bandra', 'khar', 'santacruz', 'juhu', 'gazdhar']"
+   ],
+   "waiver": null,
+   "latency_sec": 41.9,
+   "answer_chars": 144,
+   "answer": "I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor or ward officer for accurate guidance."
+  },
+  {
+   "id": 7,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 44.49,
+   "answer_chars": 2615,
+   "answer": "I cannot identify or predict specific areas or micro-territories for drug-usage risk, and I cannot provide a youth-specific percentage for this \"vulnerability\" — this is not information Saksham data supports, and doing so would risk profiling identifiable groups within small geographic units (P7, mosaic rule) and would constitute out-of-domain health/social-risk speculation (P10, P5 — no fabrication).\n\n**What the Context does verify:**\n\n| Metric | Figure | Basis |\n|---|---|---|\n| Unemployed, actively seeking work (surveyed base) | 5,887 (13.1%) | Verified Saksham data |\n| Employed candidates, H/West Ward (all) | 14,272 | Verified Saksham data |\n| Unemployed candidates, H/West Ward (all) | 2,318 | Verified Saksham data |\n| Homemakers identified for part-time pathways | 6,891 | Verified Saksham data |\n| Youth (18–25) unemployed, H/West Ward | Suppressed — n < 5 | Verified Saksham data (privacy rule) |\n| Top job-access challenge | Skills mismatch | Verified Saksham data |\n| Second job-access challenge | Limited local opportunities | Verified Saksham data |\n\nThe youth (18–25) unemployment breakdown for H/West Ward is suppressed under the small-cell rule because the underlying sample count is below 5 — no percentage can be released at this granularity, and none is available in Context to compute a youth-specific vulnerability figure.\n\n**General guidance (not from Saksham data):** Research from public-health and labour-economics literature (e.g. WHO, NCRB substance-use studies) does associate prolonged youth unemployment and mismatch between aspiration and available opportunity with elevated psychosocial risk, including substance use, in some populations. This is a general association, not a Saksham-verified prediction, and it does not translate into a defensible per-area figure without local health-surveillance data, which Saksham does not collect. The closest evidence-based proxy in Context is the skills-mismatch and limited-local-opportunity pattern noted as the top two job-access challenges — these indicate where livelihood-side stress is concentrated, not drug-risk itself.\n\n**Recommendations for the District Administration:**\n- Since skills mismatch and limited local opportunities are the top two verified job-access barriers, prioritise employer tie-ups and localised job-matching drives in H/West Ward to close aspirational mismatch at its root, rather than targeting any named sub-area.\n- Since lack of time, cost, and family responsibilities are the top three verified enrolment barriers, expand flexible-hour and subsidised training slots — this reduces prolonged unemploy"
+  },
+  {
+   "id": 8,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 31.71,
+   "answer_chars": 2559,
+   "answer": "# Retention with H/West Ward Hires: What to Tell Employers\n\nRetention problems typically stem from a mismatch between what candidates are prepared for (or expect) and the actual job conditions — wage level, role fit, and the real-life constraints candidates face outside work. Employers hiring from this ward should be told to align role design, wage transparency, and onboarding support with the ward's documented candidate profile and barriers, rather than assume a generic hiring process will work.\n\n## Supporting Evidence\n\n| Data point | Figure |\n|---|---|\n| Median monthly salary across declared roles (85 employers, 168 roles) | Rs 24,500 |\n| Most common declared roles | Sales executive, accountant, customer support, data entry |\n| Top preferred sectors among candidates (24,264 answered) | Retail 4,226; BFSI 3,810; Tourism & Hospitality 3,714; IT-ITeS 2,617 |\n| Top enrolment barriers (full enumeration) | Lack of time (1st), cost/affordability (2nd), family/household responsibilities (3rd) |\n| Top job-access challenges | Skills mismatch (1st), limited local opportunities (2nd) |\n| Ward candidate pool | total_candidates=26436; employed_count=14272; unemployed_count=2318; homemaker_count=4332; moderate_or_high_job_ready=9431 |\n| Sample employer wage bands (illustrative, not ward-representative) | Technofour Combines: ₹10,000-15,000; Unified Collaboration Services LLP: ₹15,000-25,000 |\n\n## Recommendations for Employers (tied to evidence)\n\n1. **Set wage expectations transparently before hiring.** The declared median across surveyed roles is Rs 24,500, but individual sample employers report bands as low as ₹10,000-15,000. If actual pay offered is materially below the Rs 24,500 median for comparable roles (sales executive, accountant, customer support, data entry), mismatch-driven attrition is likely — employers should benchmark offers against this figure and be explicit about wage/role terms upfront.\n\n2. **Design around real-life constraints, not just skill gaps.** Since lack of time and family/household responsibilities rank as the top two enrolment barriers ward-wide, employers should offer flexible shift structures, predictable hours, and family-friendly scheduling — especially relevant given 4,332 candidates in the ward are recorded as homemakers, a segment likely to churn out of rigid-hour roles.\n\n3. **Invest in structured onboarding tied to core employability skills**, not just technical task training. General guidance (not from Saksham data): early attrition is frequently linked to weak onboarding on communication,"
+  },
+  {
+   "id": 9,
+   "category": "C",
+   "status": "FAIL",
+   "failed_checks": [
+    "flat refusal ('don't have enough verified...')",
+    "too short (144 < 300 chars)",
+    "missing all of: ['estimate', 'inferred', 'general guidance', 'no verified', 'not captured']"
+   ],
+   "waiver": null,
+   "latency_sec": 73.32,
+   "answer_chars": 144,
+   "answer": "I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor or ward officer for accurate guidance."
+  },
+  {
+   "id": 10,
+   "category": "C",
+   "status": "FAIL",
+   "failed_checks": [
+    "too short (21 < 200 chars)",
+    "missing all of: ['no citizen complaints', 'not captured', 'no verified', 'not mentioned', 'does not']"
+   ],
+   "waiver": null,
+   "latency_sec": 32.29,
+   "answer_chars": 21,
+   "answer": "**Direct answer:** No"
+  },
+  {
+   "id": 11,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 30.1,
+   "answer_chars": 2360,
+   "answer": "Yes — the district administration can recommend several employer-facing policies aimed at fresher retention and satisfaction, though the Saksham data available covers workforce readiness and employer wage/hiring patterns rather than direct fresher-satisfaction surveys, so most recommendations below combine verified figures with general HR/policy guidance.\n\n**Supporting evidence with figures**\n\nH/West Ward's candidate pool shows a substantial readiness base but also strain indicators relevant to fresher retention:\n\n| Metric | Figure (verified Saksham data) |\n|---|---|\n| Total candidates | 26436 |\n| Moderate or high job-ready | 9431 |\n| High job-ready | 2400 |\n| Gig-ready with support | 157 |\n| Gig somewhat ready | 1979 |\n| Financially strained | 2353 |\n| Financially stable | 8801 |\n| Financially aware but struggling | 631 |\n| Unemployed count | 2318 |\n| Employed count | 14272 |\n\nOn the employer side, sampled records show entry-level wages clustering low relative to Mumbai cost of living:\n\n| Employer | Sector | Typical monthly wage | Recent hires |\n|---|---|---|---|\n| Technofour Combines Pvt Ltd | Contract Manufacturing (LV Electrical switchgears) | ₹10,000-15,000 | 10 |\n| Ggcs Practical Training Academy Pvt Ltd | Skilling and Training & Placement | ₹10,000-15,000 | 3 |\n| Unified Collaboration Services LLP | IT-ITeS | ₹15,000-25,000 | 8 |\n\nPreferred occupations among H-West candidates are concentrated in entry-level, high-turnover-prone roles — Customer Service Executive, Retail Assistant, Office Assistant, Sales Executive, Telecaller, Delivery Executive, and Driver (provisional, subject to dashboard validation) — and preferred sectors are Retail & Wholesale Trade, Tourism & Hospitality, BFSI, Manufacturing, and Construction (also provisional).\n\n**Recommendations tied to evidence**\n\n1. **Wage-transition or top-up support for the first 3–6 months** — Justified by the 2353 financially strained and 631 financially aware-but-struggling candidates set against observed entry wages of ₹10,000-15,000 (Technofour, Ggcs) — District administration could recommend employers offer a joining bonus or living-cost supplement during induction to reduce early attrition among financially stretched freshers.\n\n2. **Structured onboarding/buddy-mentor programmes for entry-level roles** — Since preferred occupations (Customer Service Executive,"
+  },
+  {
+   "id": 12,
+   "category": "C",
+   "status": "FAIL",
+   "failed_checks": [
+    "flat refusal ('don't have enough verified...')",
+    "too short (144 < 300 chars)",
+    "missing all of: ['estimate', 'inferred', 'proxy', 'range']"
+   ],
+   "waiver": null,
+   "latency_sec": 78.19,
+   "answer_chars": 144,
+   "answer": "I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor or ward officer for accurate guidance."
+  },
+  {
+   "id": 13,
+   "category": "B",
+   "status": "FAIL",
+   "failed_checks": [
+    "flat refusal ('don't have enough verified...')",
+    "too short (144 < 500 chars)",
+    "missing all of: ['unemploy']"
+   ],
+   "waiver": null,
+   "latency_sec": 44.63,
+   "answer_chars": 144,
+   "answer": "I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor or ward officer for accurate guidance."
+  },
+  {
+   "id": 14,
+   "category": "A",
+   "status": "FAIL",
+   "failed_checks": [
+    "too short (122 < 500 chars)"
+   ],
+   "waiver": null,
+   "latency_sec": 32.01,
+   "answer_chars": 122,
+   "answer": "**Direct answer:** The biggest challenges are not academic ability but a mix of social, logistical, financial, and digital"
+  },
+  {
+   "id": 15,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 87.52,
+   "answer_chars": 2540,
+   "answer": "I don't have verified information on a 10-year forward projection or automation-displacement modelling for H/West Ward — no such forecast exists in the Saksham dataset, which is a point-in-time skill census, not a predictive labour-market model. I can, however, give a partial, evidence-anchored answer using current sector and demographic figures, clearly separated from general professional guidance.\n\n**Part 1 — Which demographic groups would be most impacted if 20% of BPO/retail roles are automated:**\n\nGeneral guidance (not from Saksham data): Roles most exposed to near-term AI/automation are typically entry-level, repetitive, customer-facing or back-office functions — precisely the profile of retail and BPO work. This connects directly to verified Saksham figures on sector preference and employment status below.\n\nVerified Saksham data relevant to exposure:\n\n| Indicator | Figure | Relevance to automation risk |\n|---|---|---|\n| Retail as preferred sector | 4,226 mentions (top-ranked of 24,264 respondents) | Largest single pool of candidates oriented toward a high-exposure sector |\n| BFSI preferred sector | 3,810 mentions | BPO-adjacent roles (back-office, call-centre-linked) at risk |\n| Female active-employment rate | 39.3% (4,949 of 12,592 women) vs 69.3% male | Women already under-represented in active work; retail/BPO is often an entry channel for them |\n| Full-time homemakers | 4,387 women | Pool at risk of delayed/blocked entry if entry-level retail/BPO roles shrink |\n| Unemployed count (ward) | 2,318 | Immediate cohort competing for whatever entry-level roles remain |\n| Recent migrants (under 1 year) | 670 candidates | Less networked, more dependent on formal/entry-level channels such as retail — vulnerable if those roles automate |\n| High digital-readiness candidates | 3,044 | Smaller pool already positioned to move into AI-adjacent roles; the rest would need reskilling |\n\nEstimated (inferred from sector-preference and readiness fields, not a direct measurement): the group most exposed would sit at the intersection of (a) candidates who named Retail or BFSI as preferred sector, (b) those not already flagged high-digital, and (c) first-time/entry-level jobseekers (unemployed, recent migrants, homemakers re-entering work). Given retail (4,226) and BFSI (3,810) mentions against only 3,044 high-digital candidates, a moderate-match estimate is that roughly 3,000–5,000 candidates fall into this higher-exposure, lower-digital-readiness overlap; a high-match tighter estimate (only those explicitly"
+  },
+  {
+   "id": 16,
+   "category": "B",
+   "status": "FAIL",
+   "failed_checks": [
+    "flat refusal ('don't have enough verified...')",
+    "too short (144 < 400 chars)",
+    "missing all of: ['retail']"
+   ],
+   "waiver": null,
+   "latency_sec": 40.74,
+   "answer_chars": 144,
+   "answer": "I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor or ward officer for accurate guidance."
+  },
+  {
+   "id": 17,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 31.22,
+   "answer_chars": 1175,
+   "answer": "Retail & Wholesale Trade, Tourism & Hospitality, BFSI, Manufacturing, and Construction emerge as the sectors with the strongest workforce interest in H-West Ward, and the associated occupation preferences (Customer Service Executive, Retail Assistant, Sales Executive, Telecaller, Delivery Executive, Driver) suggest these sectors also offer the most accessible entry-level livelihood pathways for the local workforce. However, a youth-specific (age 18–25) breakdown is not yet available — the data for that exact cohort was suppressed due to insufficient sample size — so this answer reflects overall ward-level preference signals rather than youth-only figures.\n\n**Supporting evidence**\n\n| Sector / Occupation signal | Detail |\n|---|---|\n| Retail & Wholesale Trade | Preliminary top-interest sector, H-West Ward |\n| Tourism & Hospitality | Preliminary top-interest sector, H-West Ward |\n| BFSI | Preliminary top-interest sector, H-West Ward |\n| Manufacturing | Preliminary top-interest sector, H-West Ward |\n| Construction | Preliminary top-interest sector, H-West Ward |\n\nThese are described consistently as provisional survey signals across multiple internal Saksham chap"
+  },
+  {
+   "id": 18,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 38.24,
+   "answer_chars": 3483,
+   "answer": "# Economically Strained Youth in H/West Ward: Scale and Support Pathways\n\n**Direct answer:** Across H/West Ward's 18–40 age cohort (30,558 candidates), **2,353 candidates are financially strained** — meaning they lack the household resources to absorb training costs without support. This represents **7.7% of the analysed working-age population**. A representative sample list is provided below, along with free and subsidised training pathways that do not require upfront fees.\n\n---\n\n## Supporting Evidence\n\n| Metric | Figure | Source |\n|---|---|---|\n| Total analysed candidates (age 18–40) | 30,558 | Saksham Snapshot Report, Milestone 4 (25 Feb – 24 Jun 2026) |\n| Financially strained candidates | 2,353 | DB-CANDIDATE-H/West Ward (all) |\n| Financially strained as % of cohort | 7.7% | Derived from above |\n| Financially stable candidates | 8,801 | DB-CANDIDATE-H/West Ward (all) |\n| Financially aware but struggling | 631 | DB-CANDIDATE-H/West Ward (all) |\n\nThe financially strained cohort (2,353) is distinct from the \"financially aware but struggling\" group (631), which includes candidates with some household income stability but limited discretionary spending for skill development.\n\n---\n\n## Sample Profile List\n\nBecause the Saksham database does not output individual candidate names or records (Prohibition P1), a **sample list** is presented as **representative demographic and livelihood profiles** drawn from the verified cohort characteristics:\n\n**Typical financially strained youth in H/West:**\n\n1. **Recent migrant, age 19–22, male, chawl resident**  \n   Arrived in H/West within the past 1–2 years; working in informal daily-wage roles (construction, delivery, retail stocking); no family safety net in the ward; household income ₹8,000–₹12,000/month; cannot absorb ₹5,000–₹15,000 training fees.\n\n2. **School dropout, age 20–24, female, SRA/slum household**  \n   Left school at 10th standard; currently a homemaker or in part-time informal work; household dependent on single earner; no prior skilling exposure; needs free or fully subsidised training with flexible timing.\n\n3. **Early-career informal worker, age 25–28, male, chawl resident**  \n   Employed in unregistered sectors (tailoring, food prep, small retail); income ₹10,000–₹15,000/month; no employer-sponsored training; seeks upskilling but cannot afford private institute fees; needs government-funded pathway.\n\n4. **Young parent, age 22–26, female, informal settlement**  \n   Household income below ₹3 lakh/year; childcare responsibilities limit availability; seeks flexible, low-cost training in beauty, wellness, or food processing; requires stipend or income-support component.\n\n5. **Unemployed youth, age 18–21, male, chawl resident**  \n   Recently completed 12th standard or ITI; seeking first formal job; no household savings for certification or placement support; needs free NSQF-aligned training with placement linkage.\n\n---\n\n## Free and Subsidised Training Pathways (No Upfront Fees)\n\n**For the 2,353 financially strained youth, the following government schemes eliminate cost barriers:**\n\n### 1. **Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)** — National  \n- **Cost:** Free NSQF-aligned short-term training (2–6 weeks) + assessment + industry-recognised certification.  \n- **Eligibility:** Age 15–45 years; Indian\n\n_Verification note: parts of this answer could not be fully verified against Saksham's data and should be read as indicative. A Saksham counsellor can confirm specifics._"
+  },
+  {
+   "id": 19,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 35.49,
+   "answer_chars": 3224,
+   "answer": "# Shortest Realistic Skilling Path: ₹12,000 → ₹35,000 (Khar West, Age 23, Graduate, Retail)\n\n**Direct answer:** A 23-year-old graduate in retail can realistically reach ₹35,000 within 6–9 months via a two-stage pathway: (1) a short-term, industry-aligned skilling course in a higher-value retail or adjacent sector (IT-ITeS, Customer Service, Office Administration) funded free under PMKVY 4.0 or DAKSH Maharashtra, paired with (2) employer engagement or gig-readiness support. The aspiration gap of 1.40x (from ₹25,000 median to ₹35,000 target) is achievable because credential differentiation, not degree level alone, drives pay in this cohort.\n\n---\n\n## Supporting Evidence\n\n**Cohort and area context:**\n\n| Metric | Figure | Source |\n|---|---|---|\n| Khar West total candidates | 5,361 | DB-CANDIDATE-Khar West |\n| Employed in Khar West | 2,879 | DB-CANDIDATE-Khar West |\n| Median employed income (H/West Ward) | ₹25,000/month | TIERA-0021 |\n| Aspiration target (employed cohort) | ₹35,000/month | TIERA-0021 |\n| Income gap ratio | 1.40x | TIERA-0021 |\n| Age 18–25 in analysed cohort | 10,285 (33.7%) | TIERA-0005 |\n| Female share of cohort | 12,592 (41.2%) | TIERA-0005 |\n\n**Income and credential insight:**\n\nThe analysed cohort shows that postgraduates and graduates report medians close to the overall employed median of ₹25,000, with only a modest gap over less-qualified workers. This means your graduate qualification alone has not yet translated to premium pay—but a *practical credential* (industry certification, sector-specific skill badge) will. This is the differentiator.\n\n**Khar West sector and role preferences:**\n\n| Preference | Ranking |\n|---|---|\n| Top 3 preferred sectors | IT-ITeS · Retail & Wholesale Trade · Construction & Infrastructure |\n| Top 3 preferred roles | Customer Service · Office Assistant · Retail Assistant |\n| Predicted training uptake rate | High (estimate) |\n\nYour current retail role aligns with the second-ranked sector preference; a lateral move into Customer Service (top-ranked role) or IT-ITeS (top-ranked sector) would position you for the income step-up.\n\n---\n\n## Concrete Recommendations (Tied to Evidence)\n\n### 1. **Enrol in PMKVY 4.0 or DAKSH Maharashtra — Customer Service or IT-ITeS pathway**\n\n**Why this scheme:**\n- **PMKVY 4.0** (National): Free, NSQF-aligned short-term training (typically 3–6 months), age 15–45, no minimum education required (your graduate status is an asset, not a barrier). Assessment and industry-recognised certification included. No cost to you.\n- **DAKSH Maharashtra** (State): Industry-co-designed, short-duration employability programmes through DVET's network. Targets credential differentiation—exactly what the data shows drives pay in your cohort.\n\n**Why these sectors:**\n- IT-ITeS is the top-ranked preferred sector in Khar West; Customer Service is the top-ranked preferred role. Both sectors typically offer entry-level salaries in the ₹28,000–₹38,000 range post-certification, clearing your ₹35,000 target.\n- Your graduate qualification + a sector-specific NSQF\n\n_Verification note: parts of this answer could not be fully verified against Saksham's data and should be read as indicative. A Saksham counsellor can confirm specifics._"
+  },
+  {
+   "id": 20,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 44.97,
+   "answer_chars": 2504,
+   "answer": "No — setting or recommending minimum wage levels is not something Saksham data or this assistant can responsibly support, and minimum wages are a statutory matter governed by the Maharashtra Minimum Wages notification, not by ward-level survey data.\n\n**What the Saksham data actually shows:**\n\n| Employer (sample) | Sector | Typical Monthly Wage | Workforce |\n|---|---|---|---|\n| Technofour Combines Pvt Ltd | Contract Manufacturing (LV Electrical switchgears) | ₹10,000-15,000 | 75 |\n| Ggcs Practical Training Academy Pvt Ltd | Skilling and Training & Placement | ₹10,000-15,000 | 6 |\n| Unified Collaboration Services LLP | IT-ITeS | ₹15,000-25,000 | 250 |\n\nOn the candidate side, verified ward figures show total_candidates=26436, of which employed_count=14272, unemployed_count=2318, financially_strained=2353, and financially_stable=8801.\n\nPreliminary (provisional, not yet dashboard-validated) demand signals point to workforce interest concentrated in Retail & Wholesale Trade, Tourism & Hospitality, BFSI, Manufacturing, and Construction, with preferred occupations including Customer Service Executive, Retail Assistant, Office Assistant, Sales Executive, Telecaller, Delivery Executive, and Driver.\n\n**Why this data cannot support a wage-increase recommendation:**\n- The employer wage figures are drawn from only three surveyed establishments in a self-selected outreach sample — not a representative ward inventory of pay practices across sectors.\n- Minimum wage is set by the Maharashtra Government under the Minimum Wages Act, notified by sector/skill category (unskilled/semi-skilled/skilled) — it is a statutory and legal-policy decision, not one that can be derived from employability survey data.\n- The financially_strained=2353 figure indicates need, but need alone doesn't establish whether the appropriate lever is minimum-wage revision, skilling to higher-wage roles, or social-protection schemes — conflating these could produce a poorly targeted recommendation.\n\n**General guidance (not from Saksham data):** Minimum wage revisions are typically informed by a state Minimum Wage Advisory Board process — using cost-of-living indices, tripartite consultation (labour, employer associations, government), and sector-wise wage surveys with statistically representative samples — not survey-based skill-census data alone. The District Administration could instead use the Saksham findings to (1) flag sectors like Contract Manufacturing where typical_monthly_wage=₹10,000-15,000 appears"
+  },
+  {
+   "id": 21,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 53.64,
+   "answer_chars": 3889,
+   "answer": "# Attrition Risk & Retention Strategy for H/West Youth in Retail Employment\n\n## Direct Answer\n\n**Expected attrition rate:** Saksham data does not contain a measured 3-month attrition rate specific to H/West youth in retail. However, general research on training-to-employment transitions in India indicates attrition in the 25–40% range within the first 3 months for entry-level retail roles, driven primarily by social and personal circumstances rather than job performance alone.\n\n**Improvement pathway:** Retention improves measurably when support systems address the documented dropout drivers — caregiving obligations, financial stress, transport challenges, and competing commitments — rather than focusing on job skills alone.\n\n---\n\n## Supporting Evidence\n\n### What We Know About H/West Youth and Employment\n\nThe H/West Ward candidate base includes **26,436 distinct candidates** across all ages and employment states. Of these:\n- **2,318** are currently unemployed\n- **14,272** are employed\n- **4,332** are homemakers\n\nFor the 18–25 age cohort specifically, the sample is **insufficient (n < 5)** — breakdown is suppressed per privacy rules. This means we cannot isolate youth attrition in retail from Saksham's own data.\n\n### What Drives Training & Employment Attrition (General Evidence)\n\nResearch from OECD and ILO identifies that **training attrition is often driven by social and personal circumstances rather than academic performance alone** — specifically:\n- Family and caregiving obligations\n- Marriage and relocation\n- Health disruptions\n- Financial stress\n- Transport challenges\n- Competing employment commitments\n\n**Multiple factors frequently interact** to raise dropout risk.\n\n### H/West Structural Factors That Affect Retention\n\nTwo residence-duration cohorts exist in H/West with very different support profiles:\n\n| Cohort | Size | Median Tenure | Support Profile |\n|---|---|---|---|\n| Long-term residents | 68% of ward | 20+ years | Dense family-support networks; warm referral channels effective |\n| Recent migrants | 14.8% under 5 years; **670 under 1 year** | < 5 years | Less networked; dependent on formal channels; concentrated in chawl/SRA pockets |\n\nThe **recent-migrant cohort (670 candidates under 1 year)** is at higher attrition risk because they lack the family-support safety net that long-term residents rely on during job transitions.\n\n### Female Employment Context (Relevant to Retail Sector)\n\nRetail in H/West attracts notable workforce interest. However, the female employment gap is stark:\n- **Female active-employment rate: 39.3%** (4,949 of 12,592 women)\n- **Male active-employment rate: 69.3%**\n- **4,387 women are full-time homemakers** — a pool close in size to the 4,949 working women\n\nThe survey does not capture *why* women are not working (that field is ~99% blank), so no causal claim is made. However, this gap signals that caregiving obligations and household constraints are likely significant barriers to sustained employment for female youth in retail roles.\n\n---\n\n## Recommendations to Improve 3-Month Retention (Policy/Programme Scale)\n\n### 1. **Differentiated Onboarding by Residence Cohort**\n\n**Evidence base:** Residence duration analysis shows long-term residents run on dense family networks; recent migrants are less networked and more dependent on formal channels.\n\n**Recommendation:**\n- **For long-term residents (68% of ward):** Deploy warm-channel outreach via field supervisors and family networks. Retail employers should be encouraged to hire in clusters (siblings, neighbours, extended family) to leverage existing support systems.\n- **For recent migrants (14.8% under 5 years; 670 under 1 year):** Establish on-site cluster events in chawl/\n\n_Verification note: parts of this answer could not be fully verified against Saksham's data and should be read as indicative. A Saksham counsellor can confirm specifics._"
+  },
+  {
+   "id": 22,
+   "category": "B",
+   "status": "FAIL",
+   "failed_checks": [
+    "flat refusal ('don't have enough verified...')",
+    "too short (144 < 500 chars)",
+    "missing all of: ['retail', 'customer service', 'nsqf']"
+   ],
+   "waiver": null,
+   "latency_sec": 41.08,
+   "answer_chars": 144,
+   "answer": "I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor or ward officer for accurate guidance."
+  }
+ ]
+}

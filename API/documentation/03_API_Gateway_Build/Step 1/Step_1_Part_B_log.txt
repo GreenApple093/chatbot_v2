@@ -1,0 +1,32 @@
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> python -c "from gateway.hooks.pii_check import check_pii; print(check_pii('What is Priya Sharma income level?'))"
+{'blocked': False}
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> python -c "
+>> from gateway.hooks.pii_check import check_pii
+>> tests = [
+>>     'What is Priya Sharma income level?',
+>>     'What courses for a 10th-pass girl in Santacruz West?',
+>>     'List schemes for women entrepreneurs',
+>>     'What is Rahul Mehta salary?',
+>>     'Find address of someone in Khar West',
+>> ]
+>> for t in tests:
+>>     print(check_pii(t), '|', t[:60])
+>> "
+{'blocked': True, 'reason': 'Query appears to request personal identifying information.'} | What is Priya Sharma income level?
+{'blocked': False} | What courses for a 10th-pass girl in Santacruz West?
+{'blocked': False} | List schemes for women entrepreneurs
+{'blocked': True, 'reason': 'Query appears to target a specific individual (mosaic rule).'} | What is Rahul Mehta salary?
+{'blocked': True, 'reason': 'Query appears to request personal identifying information.'} | Find address of someone in Khar West
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"What is Priya Sharma income level?","session_id":"pii-test"}'
+
+
+answer     : I can't answer questions about specific individuals. Saksham provides community-level insights only. If
+             you need help finding a scheme or course, ask about topics or areas instead.
+sources    : {}
+grounded   : True
+language   : en
+reasoning  :
+check      : @{grounded=True; reason=pii_block}
+session_id : pii-test

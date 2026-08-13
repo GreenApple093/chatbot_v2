@@ -1,0 +1,75 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260619215636
+Username: DESKTOP-RQJVMU7\RC
+RunAs User: DESKTOP-RQJVMU7\RC
+Configuration Name: 
+Machine: DESKTOP-RQJVMU7 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 21748
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\step_1_log.txt
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv) .venv\Scripts\Activate.ps1
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv) python step1_convert_all.py
+=================================================================
+  Saksham Intelligence API — Step 1: Convert Deliverables
+=================================================================
+
+── 1a. Converting knowledge chunks ──────────────────────────────────
+  Internal_Knowledge_Chunk_Themes.xlsx: 7 data sheets → ['Saksham Program & Governance', 'Survey & Enumeration Operation
+s', 'Beneficiary Registration & Prof', 'Assessment, Counselling & Caree', 'Job Matching & Employment', 'Training & Learn
+ing Management', 'Platform, Analytics & Support S']
+  External_Knowledge_Chunk_Themes.xlsx: 8 data sheets → ['Livelihoods & Employment', 'Skills & Upskilling', 'Education &
+ Learning Background', 'Financial Condition', 'Territory & Hyperlocal Context', 'Employers & Industry Demand', 'Training
+ Institutes & Schemes', 'Social & Human Factors']
+  Total raw rows: 251
+  Rows after dropping empty 'knowledge': 251
+  ✓ Wrote knowledge/knowledge_base.jsonl  (251 chunks)
+
+── 1b. Converting schemes ───────────────────────────────────────────
+  Raw rows: 40  |  Cols: ['Scheme ID', 'Need Category', 'Scheme / Platform', 'Level', 'Recommended When (Generic)', 'Use
+ Case in Saksham', 'Eligibility Brief', 'What The Scheme Provides', 'Primary Beneficiaries', 'Key Benefits', 'Official /
+ Source Link', 'Scheme Type', 'Administering Authority', 'Min Age', 'Max Age', 'Annual Family Income Cap (Rs)', 'MH Domi
+cile Required', 'Target Categories', 'Key Verified Figures', 'Verification Citation', 'Scheme Status', 'Last Verified',
+'Review Cadence']
+  ✓ Wrote data/schemes.parquet  (40 schemes)
+  Columns: ['scheme_id', 'need_category', 'scheme___platform', 'level', 'recommended_when_generic', 'use_case_in_saksham
+', 'eligibility_brief', 'what_the_scheme_provides', 'primary_beneficiaries', 'key_benefits', 'official___source_link', '
+scheme_type', 'administering_authority', 'min_age', 'max_age', 'annual_family_income_cap_rs', 'mh_domicile_required', 't
+arget_categories', 'key_verified_figures', 'verification_citation', 'scheme_status', 'last_verified', 'review_cadence',
+'data_version', 'last_converted']
+
+── 1c. Converting territory profiles ────────────────────────────────
+  ✓ Wrote data/territory_profiles.parquet  (108 territories)
+  Sample: territory_id                            locality         settlement_type n_surveyed
+          T1         MSEB Colony, Santacruz West Colony / Staff Quarters        265
+          T2 Pherozeshah Mehta Road, MSEB Colony Colony / Staff Quarters        962
+          T3 Pherozeshah Mehta Road, MSEB Colony Colony / Staff Quarters        472
+
+── Verification check ───────────────────────────────────────────────
+  Knowledge chunks : 251
+  Schemes          : 40
+  Territories      : 108
+  Constitution     : check gateway/config/constitution_v1.md manually
+
+  ✓ knowledge_base.jsonl OK
+  ✓ schemes.parquet OK
+  ✓ territory_profiles.parquet OK
+
+  ✅ All three file conversions passed. Proceed to Step 1d and then Step 2.
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv) Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260619215711
+**********************

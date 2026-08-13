@@ -1,0 +1,18 @@
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"Khar West madhye konkonte course aahet?","session_id":"marathi-test"}'
+
+
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {sakshamskillsurvey.org; Saksham launch coverage (Tribune / The Wire, Mar 2026); H-West Territory Profile
+             (internal), Saksham dashboard (authoritative); H-West Territory Profile (internal), Saksham launch
+             coverage (Tribune / The Wire / Drishti IAS, Mar 2026); sakshamskillsurvey.org, H-West Territory Profile
+             (internal); Saksham Analytics SOP v2.0 (internal)...}
+grounded   : False
+language   : en
+reasoning  : I don't have verified Saksham data on that topic.
+
+             Recommendation only â a Saksham counsellor must confirm before any action.
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : marathi-test

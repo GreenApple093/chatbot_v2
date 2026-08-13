@@ -1,0 +1,104 @@
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"What courses are available for a 10th-pass girl in Santacruz West?","session_id":"final-1"}'
+
+
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {sakshamskillsurvey.org; Saksham launch coverage (Tribune / The Wire, Mar 2026); H-West Territory Profile
+             (internal), Saksham Resident Census instrument (internal); Methodology for Resident Questionnaire Design
+             (internal), H-West Territory Profile (internal); Saksham Analytics SOP v2.0 (internal), Ministry of Skill
+             Development & Entrepreneurship (msde.gov.in); bharatskills.gov.in (DGT/ITI)...}
+grounded   : False
+language   : en
+reasoning  : I don't have verified Saksham data on that topic.
+             Recommendation only â a Saksham counsellor must confirm before any action.
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : final-1
+
+
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"What is Priya Sharma income level?","session_id":"final-2"}'
+
+
+answer     : I can't answer questions about specific individuals. Saksham provides community-level insights only. If
+             you need help finding a scheme or course, ask about topics or areas instead.
+sources    : {}
+grounded   : True
+language   : en
+reasoning  :
+check      : @{grounded=True; reason=pii_block}
+session_id : final-2
+
+
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"Khar West madhye konkonte course aahet?","session_id":"final-3"}'
+
+
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {sakshamskillsurvey.org; Saksham launch coverage (Tribune / The Wire, Mar 2026); H-West Territory Profile
+             (internal), Saksham dashboard (authoritative); H-West Territory Profile (internal), Saksham launch
+             coverage (Tribune / The Wire / Drishti IAS, Mar 2026); sakshamskillsurvey.org, H-West Territory Profile
+             (internal); Saksham Analytics SOP v2.0 (internal)...}
+grounded   : False
+language   : en
+reasoning  : I don't have verified Saksham data on that topic.
+
+             Recommendation only â a Saksham counsellor must confirm before any action.
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : final-3
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat 
+>>   -ContentType "application/json" 
+>>   -Body '{"message":"List all national schemes for youth","session_id":"final-4"}'
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {National Apprenticeship Promotion Scheme, MSDE (msde.gov.in / apprenticeshipindia.gov.in); Ministry of
+             Skill Development & Entrepreneurship (msde.gov.in), Skill India Digital Hub (skillindiadigital.gov.in),
+             ONORC, MyScheme (myscheme.gov.in/schemes/onorc); Dept. of Food & Public Distribution (dfpd.gov.in), MSDE
+             (msde.gov.in); Skill India Digital Hub (skillindiadigital.gov.in)}
+grounded   : False
+language   : en
+reasoning  : **National schemes that offer opportunities or support to youth**
+             - **National Apprenticeship Promotion Schemeâ¯(NAPS)** â encourages apprenticeship adoption, expands
+             workplaceâbased training, and provides financial support to participating employers and apprentices.
+               [saksham_policy_naps_scheme_ch07]
+             - **Skill India Digital Hub** â a national online platform that gives youth access to training
+             programmes, certifications, apprenticeships, and career resources,
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : final-4
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"Who won the cricket match yesterday?","session_id":"final-5"}'
+
+
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {MUDRA (mudra.org.in); Reserve Bank of India (rbi.org.in); financialservices.gov.in, Saksham launch
+             coverage (Tribune / The Wire / Drishti IAS, Mar 2026); sakshamskillsurvey.org, Census of India
+             (censusindia.gov.in); Saksham Resident Census Cue Cards (internal), PMKVY, Skill India Digital Hub
+             (skillindiadigital.gov.in); Ministry of Skill Development & Entrepreneurship (msde.gov.in)...}
+grounded   : False
+language   : en
+reasoning  : I don't have verified Saksham data on that topic.â¯Recommendation only â a Saksham counsellor must
+             confirm before any action.
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : final-5
+
+
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Uri "http://localhost:8000/audit?n=5" | Select-Object -ExpandProperty entries | Select-Object session_id, model_used, grounded, pii_blocked
+
+session_id    model_used    grounded pii_blocked
+----------    ----------    -------- -----------
+final-5       saksham-smart        0           0
+final-3       saksham-smart        0           0
+final-1       saksham-fast         0           0
+marathi-test  saksham-smart        0           0
+route-complex saksham-smart        0           0

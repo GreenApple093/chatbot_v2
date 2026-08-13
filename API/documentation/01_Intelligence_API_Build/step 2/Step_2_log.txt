@@ -1,0 +1,288 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260620000151
+Username: DESKTOP-RQJVMU7\RC
+RunAs User: DESKTOP-RQJVMU7\RC
+Configuration Name: 
+Machine: DESKTOP-RQJVMU7 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 37544
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\Step_2_log.txt
+PS C:\Users\RC\Desktop\API\saksham> .venv\Scripts\Activate.ps1
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv) python -m pip install chromadb
+Collecting chromadb
+  Using cached chromadb-1.5.9-cp39-abi3-win_amd64.whl.metadata (5.1 kB)
+Collecting build>=1.0.3 (from chromadb)
+  Using cached build-1.5.0-py3-none-any.whl.metadata (5.7 kB)
+Requirement already satisfied: pydantic>=2.0 in .\.venv\Lib\site-packages (from chromadb) (2.13.4)
+Collecting pydantic-settings>=2.0 (from chromadb)
+  Downloading pydantic_settings-2.14.2-py3-none-any.whl.metadata (3.4 kB)
+Collecting pybase64>=1.4.1 (from chromadb)
+  Using cached pybase64-1.4.3-cp314-cp314-win_amd64.whl.metadata (9.1 kB)
+Requirement already satisfied: uvicorn>=0.18.3 in .\.venv\Lib\site-packages (from uvicorn[standard]>=0.18.3->chromadb) (
+0.49.0)
+Requirement already satisfied: numpy>=1.22.5 in .\.venv\Lib\site-packages (from chromadb) (2.4.6)
+Requirement already satisfied: typing-extensions>=4.5.0 in .\.venv\Lib\site-packages (from chromadb) (4.15.0)
+Collecting onnxruntime>=1.14.1 (from chromadb)
+  Downloading onnxruntime-1.27.0-cp314-cp314-win_amd64.whl.metadata (5.6 kB)
+Collecting opentelemetry-api>=1.2.0 (from chromadb)
+  Using cached opentelemetry_api-1.42.1-py3-none-any.whl.metadata (1.4 kB)
+Collecting opentelemetry-exporter-otlp-proto-grpc>=1.2.0 (from chromadb)
+  Using cached opentelemetry_exporter_otlp_proto_grpc-1.42.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting opentelemetry-sdk>=1.2.0 (from chromadb)
+  Using cached opentelemetry_sdk-1.42.1-py3-none-any.whl.metadata (1.7 kB)
+Requirement already satisfied: tokenizers>=0.13.2 in .\.venv\Lib\site-packages (from chromadb) (0.22.2)
+Collecting pypika>=0.48.9 (from chromadb)
+  Using cached pypika-0.51.1-py2.py3-none-any.whl.metadata (51 kB)
+Requirement already satisfied: tqdm>=4.65.0 in .\.venv\Lib\site-packages (from chromadb) (4.68.3)
+Collecting overrides>=7.3.1 (from chromadb)
+  Using cached overrides-7.7.0-py3-none-any.whl.metadata (5.8 kB)
+Collecting importlib-resources (from chromadb)
+  Using cached importlib_resources-7.1.0-py3-none-any.whl.metadata (4.0 kB)
+Requirement already satisfied: grpcio>=1.58.0 in .\.venv\Lib\site-packages (from chromadb) (1.81.1)
+Collecting bcrypt>=4.0.1 (from chromadb)
+  Using cached bcrypt-5.0.0-cp39-abi3-win_amd64.whl.metadata (10 kB)
+Requirement already satisfied: typer>=0.9.0 in .\.venv\Lib\site-packages (from chromadb) (0.25.1)
+Collecting kubernetes>=28.1.0 (from chromadb)
+  Using cached kubernetes-36.0.2-py2.py3-none-any.whl.metadata (1.8 kB)
+Collecting tenacity>=8.2.3 (from chromadb)
+  Using cached tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Requirement already satisfied: pyyaml>=6.0.0 in .\.venv\Lib\site-packages (from chromadb) (6.0.3)
+Collecting mmh3>=4.0.1 (from chromadb)
+  Using cached mmh3-5.2.1-cp314-cp314-win_amd64.whl.metadata (15 kB)
+Collecting orjson>=3.9.12 (from chromadb)
+  Using cached orjson-3.11.9-cp314-cp314-win_amd64.whl.metadata (43 kB)
+Requirement already satisfied: httpx>=0.27.0 in .\.venv\Lib\site-packages (from chromadb) (0.28.1)
+Requirement already satisfied: rich>=10.11.0 in .\.venv\Lib\site-packages (from chromadb) (15.0.0)
+Collecting jsonschema>=4.19.0 (from chromadb)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Requirement already satisfied: packaging>=24.0 in .\.venv\Lib\site-packages (from build>=1.0.3->chromadb) (26.2)
+Collecting pyproject_hooks (from build>=1.0.3->chromadb)
+  Using cached pyproject_hooks-1.2.0-py3-none-any.whl.metadata (1.3 kB)
+Requirement already satisfied: colorama in .\.venv\Lib\site-packages (from build>=1.0.3->chromadb) (0.4.6)
+Requirement already satisfied: anyio in .\.venv\Lib\site-packages (from httpx>=0.27.0->chromadb) (4.14.0)
+Requirement already satisfied: certifi in .\.venv\Lib\site-packages (from httpx>=0.27.0->chromadb) (2026.6.17)
+Requirement already satisfied: httpcore==1.* in .\.venv\Lib\site-packages (from httpx>=0.27.0->chromadb) (1.0.9)
+Requirement already satisfied: idna in .\.venv\Lib\site-packages (from httpx>=0.27.0->chromadb) (3.18)
+Requirement already satisfied: h11>=0.16 in .\.venv\Lib\site-packages (from httpcore==1.*->httpx>=0.27.0->chromadb) (0.1
+6.0)
+Collecting attrs>=22.2.0 (from jsonschema>=4.19.0->chromadb)
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.19.0->chromadb)
+  Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=4.19.0->chromadb)
+  Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=4.19.0->chromadb)
+  Using cached rpds_py-2026.5.1-cp314-cp314-win_amd64.whl.metadata (4.2 kB)
+Requirement already satisfied: six>=1.9.0 in .\.venv\Lib\site-packages (from kubernetes>=28.1.0->chromadb) (1.17.0)
+Requirement already satisfied: python-dateutil>=2.5.3 in .\.venv\Lib\site-packages (from kubernetes>=28.1.0->chromadb) (
+2.9.0.post0)
+Collecting websocket-client!=0.40.0,!=0.41.*,!=0.42.*,>=0.32.0 (from kubernetes>=28.1.0->chromadb)
+  Using cached websocket_client-1.9.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting requests (from kubernetes>=28.1.0->chromadb)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting requests-oauthlib (from kubernetes>=28.1.0->chromadb)
+  Using cached requests_oauthlib-2.0.0-py2.py3-none-any.whl.metadata (11 kB)
+Requirement already satisfied: urllib3!=2.6.0,>=1.24.2 in .\.venv\Lib\site-packages (from kubernetes>=28.1.0->chromadb)
+(2.7.0)
+Collecting durationpy>=0.7 (from kubernetes>=28.1.0->chromadb)
+  Using cached durationpy-0.10-py3-none-any.whl.metadata (340 bytes)
+Collecting aiohttp<4.0.0,>=3.13.5 (from kubernetes>=28.1.0->chromadb)
+  Downloading aiohttp-3.14.1-cp314-cp314-win_amd64.whl.metadata (8.5 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp<4.0.0,>=3.13.5->kubernetes>=28.1.0->chromadb)
+  Using cached aiohappyeyeballs-2.6.2-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp<4.0.0,>=3.13.5->kubernetes>=28.1.0->chromadb)
+  Using cached aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp<4.0.0,>=3.13.5->kubernetes>=28.1.0->chromadb)
+  Using cached frozenlist-1.8.0-cp314-cp314-win_amd64.whl.metadata (21 kB)
+Collecting multidict<7.0,>=4.5 (from aiohttp<4.0.0,>=3.13.5->kubernetes>=28.1.0->chromadb)
+  Using cached multidict-6.7.1-cp314-cp314-win_amd64.whl.metadata (5.5 kB)
+Collecting propcache>=0.2.0 (from aiohttp<4.0.0,>=3.13.5->kubernetes>=28.1.0->chromadb)
+  Using cached propcache-0.5.2-cp314-cp314-win_amd64.whl.metadata (17 kB)
+Collecting yarl<2.0,>=1.17.0 (from aiohttp<4.0.0,>=3.13.5->kubernetes>=28.1.0->chromadb)
+  Using cached yarl-1.24.2-cp314-cp314-win_amd64.whl.metadata (97 kB)
+Collecting flatbuffers (from onnxruntime>=1.14.1->chromadb)
+  Using cached flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Requirement already satisfied: protobuf>=4.25.8 in .\.venv\Lib\site-packages (from onnxruntime>=1.14.1->chromadb) (7.35.
+1)
+Collecting googleapis-common-protos~=1.57 (from opentelemetry-exporter-otlp-proto-grpc>=1.2.0->chromadb)
+  Using cached googleapis_common_protos-1.75.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting opentelemetry-exporter-otlp-proto-common==1.42.1 (from opentelemetry-exporter-otlp-proto-grpc>=1.2.0->chromad
+b)
+  Using cached opentelemetry_exporter_otlp_proto_common-1.42.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting opentelemetry-proto==1.42.1 (from opentelemetry-exporter-otlp-proto-grpc>=1.2.0->chromadb)
+  Using cached opentelemetry_proto-1.42.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting protobuf>=4.25.8 (from onnxruntime>=1.14.1->chromadb)
+  Using cached protobuf-6.33.6-cp310-abi3-win_amd64.whl.metadata (593 bytes)
+Collecting opentelemetry-semantic-conventions==0.63b1 (from opentelemetry-sdk>=1.2.0->chromadb)
+  Using cached opentelemetry_semantic_conventions-0.63b1-py3-none-any.whl.metadata (2.4 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in .\.venv\Lib\site-packages (from pydantic>=2.0->chromadb) (0.7.0
+)
+Requirement already satisfied: pydantic-core==2.46.4 in .\.venv\Lib\site-packages (from pydantic>=2.0->chromadb) (2.46.4
+)
+Requirement already satisfied: typing-inspection>=0.4.2 in .\.venv\Lib\site-packages (from pydantic>=2.0->chromadb) (0.4
+.2)
+Collecting python-dotenv>=0.21.0 (from pydantic-settings>=2.0->chromadb)
+  Using cached python_dotenv-1.2.2-py3-none-any.whl.metadata (27 kB)
+Requirement already satisfied: markdown-it-py>=2.2.0 in .\.venv\Lib\site-packages (from rich>=10.11.0->chromadb) (4.2.0)
+
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in .\.venv\Lib\site-packages (from rich>=10.11.0->chromadb) (2.20
+.0)
+Requirement already satisfied: mdurl~=0.1 in .\.venv\Lib\site-packages (from markdown-it-py>=2.2.0->rich>=10.11.0->chrom
+adb) (0.1.2)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in .\.venv\Lib\site-packages (from tokenizers>=0.13.2->chrom
+adb) (1.20.1)
+Requirement already satisfied: click>=8.4.0 in .\.venv\Lib\site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers>
+=0.13.2->chromadb) (8.4.1)
+Requirement already satisfied: filelock>=3.10.0 in .\.venv\Lib\site-packages (from huggingface-hub<2.0,>=0.16.4->tokeniz
+ers>=0.13.2->chromadb) (3.29.4)
+Requirement already satisfied: fsspec>=2023.5.0 in .\.venv\Lib\site-packages (from huggingface-hub<2.0,>=0.16.4->tokeniz
+ers>=0.13.2->chromadb) (2026.6.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.5.1 in .\.venv\Lib\site-packages (from huggingface-hub<2.0,>=0.16.4->tok
+enizers>=0.13.2->chromadb) (1.5.1)
+Requirement already satisfied: shellingham>=1.3.0 in .\.venv\Lib\site-packages (from typer>=0.9.0->chromadb) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in .\.venv\Lib\site-packages (from typer>=0.9.0->chromadb) (0.0.4)
+Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.18.3->chromadb)
+  Using cached httptools-0.8.0-cp314-cp314-win_amd64.whl.metadata (3.7 kB)
+Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.18.3->chromadb)
+  Using cached watchfiles-1.2.0-cp314-cp314-win_amd64.whl.metadata (5.0 kB)
+Collecting websockets>=10.4 (from uvicorn[standard]>=0.18.3->chromadb)
+  Using cached websockets-16.0-cp314-cp314-win_amd64.whl.metadata (7.0 kB)
+Collecting charset_normalizer<4,>=2 (from requests->kubernetes>=28.1.0->chromadb)
+  Using cached charset_normalizer-3.4.7-cp314-cp314-win_amd64.whl.metadata (41 kB)
+Collecting oauthlib>=3.0.0 (from requests-oauthlib->kubernetes>=28.1.0->chromadb)
+  Using cached oauthlib-3.3.1-py3-none-any.whl.metadata (7.9 kB)
+Using cached chromadb-1.5.9-cp39-abi3-win_amd64.whl (23.5 MB)
+Using cached bcrypt-5.0.0-cp39-abi3-win_amd64.whl (150 kB)
+Using cached build-1.5.0-py3-none-any.whl (26 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Using cached kubernetes-36.0.2-py2.py3-none-any.whl (4.6 MB)
+Downloading aiohttp-3.14.1-cp314-cp314-win_amd64.whl (485 kB)
+Using cached multidict-6.7.1-cp314-cp314-win_amd64.whl (45 kB)
+Using cached yarl-1.24.2-cp314-cp314-win_amd64.whl (94 kB)
+Using cached aiohappyeyeballs-2.6.2-py3-none-any.whl (15 kB)
+Using cached aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Using cached durationpy-0.10-py3-none-any.whl (3.9 kB)
+Using cached frozenlist-1.8.0-cp314-cp314-win_amd64.whl (44 kB)
+Using cached mmh3-5.2.1-cp314-cp314-win_amd64.whl (42 kB)
+Downloading onnxruntime-1.27.0-cp314-cp314-win_amd64.whl (13.7 MB)
+   ---------------------------------------- 13.7/13.7 MB 3.9 MB/s  0:00:03
+Using cached opentelemetry_api-1.42.1-py3-none-any.whl (61 kB)
+Using cached opentelemetry_exporter_otlp_proto_grpc-1.42.1-py3-none-any.whl (19 kB)
+Using cached opentelemetry_exporter_otlp_proto_common-1.42.1-py3-none-any.whl (17 kB)
+Using cached opentelemetry_proto-1.42.1-py3-none-any.whl (71 kB)
+Using cached googleapis_common_protos-1.75.0-py3-none-any.whl (300 kB)
+Using cached opentelemetry_sdk-1.42.1-py3-none-any.whl (170 kB)
+Using cached opentelemetry_semantic_conventions-0.63b1-py3-none-any.whl (203 kB)
+Using cached protobuf-6.33.6-cp310-abi3-win_amd64.whl (437 kB)
+Using cached orjson-3.11.9-cp314-cp314-win_amd64.whl (127 kB)
+Using cached overrides-7.7.0-py3-none-any.whl (17 kB)
+Using cached propcache-0.5.2-cp314-cp314-win_amd64.whl (42 kB)
+Using cached pybase64-1.4.3-cp314-cp314-win_amd64.whl (36 kB)
+Downloading pydantic_settings-2.14.2-py3-none-any.whl (61 kB)
+Using cached pypika-0.51.1-py2.py3-none-any.whl (60 kB)
+Using cached python_dotenv-1.2.2-py3-none-any.whl (22 kB)
+Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+Using cached rpds_py-2026.5.1-cp314-cp314-win_amd64.whl (225 kB)
+Using cached tenacity-9.1.4-py3-none-any.whl (28 kB)
+Using cached httptools-0.8.0-cp314-cp314-win_amd64.whl (92 kB)
+Using cached watchfiles-1.2.0-cp314-cp314-win_amd64.whl (288 kB)
+Using cached websocket_client-1.9.0-py3-none-any.whl (82 kB)
+Using cached websockets-16.0-cp314-cp314-win_amd64.whl (178 kB)
+Using cached flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Using cached importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+Using cached pyproject_hooks-1.2.0-py3-none-any.whl (10 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached charset_normalizer-3.4.7-cp314-cp314-win_amd64.whl (159 kB)
+Using cached requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+Using cached oauthlib-3.3.1-py3-none-any.whl (160 kB)
+Installing collected packages: pypika, flatbuffers, durationpy, websockets, websocket-client, tenacity, rpds-py, python-
+dotenv, pyproject_hooks, pybase64, protobuf, propcache, overrides, orjson, opentelemetry-api, oauthlib, multidict, mmh3,
+ importlib-resources, httptools, frozenlist, charset_normalizer, bcrypt, attrs, aiohappyeyeballs, yarl, watchfiles, requ
+ests, referencing, opentelemetry-semantic-conventions, opentelemetry-proto, onnxruntime, googleapis-common-protos, build
+, aiosignal, requests-oauthlib, pydantic-settings, opentelemetry-sdk, opentelemetry-exporter-otlp-proto-common, jsonsche
+ma-specifications, aiohttp, opentelemetry-exporter-otlp-proto-grpc, kubernetes, jsonschema, chromadb
+  Attempting uninstall: protobuf
+    Found existing installation: protobuf 7.35.1
+    Uninstalling protobuf-7.35.1:
+      Successfully uninstalled protobuf-7.35.1
+Successfully installed aiohappyeyeballs-2.6.2 aiohttp-3.14.1 aiosignal-1.4.0 attrs-26.1.0 bcrypt-5.0.0 build-1.5.0 chars
+et_normalizer-3.4.7 chromadb-1.5.9 durationpy-0.10 flatbuffers-25.12.19 frozenlist-1.8.0 googleapis-common-protos-1.75.0
+ httptools-0.8.0 importlib-resources-7.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kubernetes-36.0.2 mmh3-5
+.2.1 multidict-6.7.1 oauthlib-3.3.1 onnxruntime-1.27.0 opentelemetry-api-1.42.1 opentelemetry-exporter-otlp-proto-common
+-1.42.1 opentelemetry-exporter-otlp-proto-grpc-1.42.1 opentelemetry-proto-1.42.1 opentelemetry-sdk-1.42.1 opentelemetry-
+semantic-conventions-0.63b1 orjson-3.11.9 overrides-7.7.0 propcache-0.5.2 protobuf-6.33.6 pybase64-1.4.3 pydantic-settin
+gs-2.14.2 pypika-0.51.1 pyproject_hooks-1.2.0 python-dotenv-1.2.2 referencing-0.37.0 requests-2.34.2 requests-oauthlib-2
+.0.0 rpds-py-2026.5.1 tenacity-9.1.4 watchfiles-1.2.0 websocket-client-1.9.0 websockets-16.0 yarl-1.24.2
+
+[notice] A new release of pip is available: 26.0.1 -> 26.1.2
+[notice] To update, run: python.exe -m pip install --upgrade pip
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv) python step2_load_chromadb.py
+============================================================
+  Step 2 — Loading knowledge base into ChromaDB
+============================================================
+
+[1/4] Loading embedding model (first run downloads ~280 MB)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and
+faster downloads.
+Loading weights: 100%|█████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 2775.82it/s]
+      Model ready.
+
+[2/4] Reading knowledge_base.jsonl...
+      251 chunks loaded.
+
+[3/4] Setting up ChromaDB collection...
+
+[4/4] Embedding and indexing chunks (this takes a few minutes)...
+      Indexed 50 / 251
+      Indexed 100 / 251
+      Indexed 150 / 251
+      Indexed 200 / 251
+      Indexed 250 / 251
+      Indexed 251 / 251
+
+✓ Indexed 251 chunks into ChromaDB
+  Saved to: vectordb/chroma
+
+── Search test ──────────────────────────────────────────────
+Query: 'skill courses in Santacruz West'
+
+  Result 1  (score 0.825)
+  Source : sakshamskillsurvey.org; Saksham launch coverage (Tribune / The Wire, Mar 2026); H-West Territory Profile (int
+ernal)
+  Theme  : Hyperlocal Workforce Intelligence
+  Text   : The Saksham Skill Census focuses on generating local workforce and livelihood intelligence, including coverag
+e of H-West...
+
+  Result 2  (score 0.809)
+  Source : H-West Territory Profile (internal); Saksham Analytics SOP v2.0 (internal)
+  Theme  : Workforce Intelligence Dashboard
+  Text   : The H-West analytics framework integrates household surveys, employment profiles, skills assessments, career
+aspirations...
+
+  Result 3  (score 0.798)
+  Source : Saksham Skill Bank Redesign (internal); Saksham Resident Census questionnaire (internal)
+  Theme  : Assessment & Skill Profiling
+  Text   : If a respondent reports a skill but lacks a formal certificate, the skill is still recorded based on actual w
+ork experie...
+
+✅ Step 2 complete. ChromaDB is ready for Step 3.
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv) Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260620001050
+**********************

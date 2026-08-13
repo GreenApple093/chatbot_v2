@@ -1,0 +1,17 @@
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> python gateway.py
+C:\Users\RC\Desktop\API\saksham\gateway.py:55: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event("startup")
+←[32mINFO←[0m:     Started server process [←[36m18104←[0m]
+←[32mINFO←[0m:     Waiting for application startup.
+2026-06-29 19:30:57,415 [INFO] gateway: Gateway ready — constitution loaded (11069 chars)
+←[32mINFO←[0m:     Application startup complete.
+←[32mINFO←[0m:     Uvicorn running on ←[1mhttp://0.0.0.0:8000←[0m (Press CTRL+C to quit)
+←[32mINFO←[0m:     127.0.0.1:50367 - "←[1mOPTIONS /chat HTTP/1.1←[0m" ←[32m200 OK←[0m
+2026-06-29 19:31:21,944 [INFO] gateway: chat | session=00563e8d-25b0-4bd1-ae60-72e675fe2a40 lang=en q='Which government schemes help unemployed youth start a business?'
+2026-06-29 19:31:27,967 [INFO] gateway: chat | retrieved 5 chunks
+←[32mINFO←[0m:     127.0.0.1:50367 - "←[1mPOST /chat HTTP/1.1←[0m" ←[32m200 OK←[0m

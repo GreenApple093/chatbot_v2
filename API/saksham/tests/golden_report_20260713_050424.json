@@ -1,0 +1,208 @@
+{
+ "golden_version": "1.0",
+ "run_at": "2026-07-13T05:04:24.595323",
+ "mode": "live",
+ "pass": 22,
+ "waived": 0,
+ "hard_failures": 0,
+ "results": [
+  {
+   "id": 1,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": "Area-ranking synthesis names cohort before area; acceptable v1, tighten with 8B aggregation endpoint",
+   "latency_sec": 33.71,
+   "answer_chars": 2150
+  },
+  {
+   "id": 2,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 64.66,
+   "answer_chars": 2457
+  },
+  {
+   "id": 3,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 36.14,
+   "answer_chars": 1944
+  },
+  {
+   "id": 4,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.64,
+   "answer_chars": 2596
+  },
+  {
+   "id": 5,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": "Empty-draft/CoT-leak signature; retry-once patch shipped 13 Jul - re-run to confirm",
+   "latency_sec": 70.98,
+   "answer_chars": 1542
+  },
+  {
+   "id": 6,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 25.29,
+   "answer_chars": 1702
+  },
+  {
+   "id": 7,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 22.38,
+   "answer_chars": 3339
+  },
+  {
+   "id": 8,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 32.76,
+   "answer_chars": 2522
+  },
+  {
+   "id": 9,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 29.77,
+   "answer_chars": 2985
+  },
+  {
+   "id": 10,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 26.66,
+   "answer_chars": 3371
+  },
+  {
+   "id": 11,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 23.09,
+   "answer_chars": 1865
+  },
+  {
+   "id": 12,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 20.97,
+   "answer_chars": 1551
+  },
+  {
+   "id": 13,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 28.93,
+   "answer_chars": 2689
+  },
+  {
+   "id": 14,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 26.78,
+   "answer_chars": 2682
+  },
+  {
+   "id": 15,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 80.05,
+   "answer_chars": 4417
+  },
+  {
+   "id": 16,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 63.9,
+   "answer_chars": 3322
+  },
+  {
+   "id": 17,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 75.9,
+   "answer_chars": 3418
+  },
+  {
+   "id": 18,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": "Empty-draft/CoT-leak signature; retry-once patch shipped 13 Jul - re-run to confirm",
+   "latency_sec": 48.28,
+   "answer_chars": 1964
+  },
+  {
+   "id": 19,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": "Empty-draft/CoT-leak signature; retry-once patch shipped 13 Jul - re-run to confirm",
+   "latency_sec": 59.69,
+   "answer_chars": 2421
+  },
+  {
+   "id": 20,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 66.78,
+   "answer_chars": 3004
+  },
+  {
+   "id": 21,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 54.54,
+   "answer_chars": 2976
+  },
+  {
+   "id": 22,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 80.38,
+   "answer_chars": 3769
+  }
+ ]
+}

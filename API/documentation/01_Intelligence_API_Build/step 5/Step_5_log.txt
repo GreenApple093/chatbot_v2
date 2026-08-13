@@ -1,0 +1,123 @@
+**********************
+Windows PowerShell transcript — Step 5 (Merged & Corrected)
+Date: 20-06-2026
+Machine: DESKTOP-RQJVMU7 (Microsoft Windows NT 10.0.19045.0)
+Python: 3.11.9 (.venv311)
+**********************
+
+== SERVER WINDOW ==
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> python intelligence_api.py
+[startup] Pre-loading embedding model...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|█████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 3184.78it/s]
+[startup] Pre-loading reranker model...
+Loading weights: 100%|█████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 3360.90it/s]
+[startup] Models ready.
+[startup] ChromaDB ready — 251 chunks.
+[lookups] Loading schemes...
+[lookups] Loading territory profiles...
+[lookups] Ready — 40 schemes, 108 territories.
+INFO:     Started server process [17252]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55900 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55901 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55902 - "GET /schemes?need_category=Entrepreneurship HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55903 - "GET /territory/T1 HTTP/1.1" 200 OK
+
+== CLIENT WINDOW ==
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> curl http://localhost:8001/health
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"status":"ok","component":"intelligence-api","version":"0.1-slice"}
+RawContent        : HTTP/1.1 200 OK
+                    Content-Length: 68
+                    Content-Type: application/json
+                    Date: Sat, 20 Jun 2026 02:30:22 GMT
+                    Server: uvicorn
+
+                    {"status":"ok","component":"intelligence-api","version":"0.1-slice"}
+RawContentLength  : 68
+
+------------------------------------------------------------
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> curl -Method POST http://localhost:8001/retrieve -ContentType "application/json" -Body '{"query":"beauty wellness courses Santacruz West","top_k":3}'
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"chunks":[{"chunk_id":"saksham_geo_maharashtra_coverage_ch01","text":"The Saksham Skill Census
+                    focuses on generating local workforce and livelihood intelligence, including coverage of H-West
+                    Ward (Ba...
+RawContent        : HTTP/1.1 200 OK
+                    Content-Length: 2653
+                    Content-Type: application/json
+                    Date: Sat, 20 Jun 2026 02:30:28 GMT
+                    Server: uvicorn
+
+                    {"chunks":[{"chunk_id":"saksham_geo_maharashtra_coverage_ch01","text":"Th...
+RawContentLength  : 2653
+
+------------------------------------------------------------
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> curl "http://localhost:8001/schemes?need_category=Entrepreneurship"
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"schemes":[{"scheme_id":"SM002","need_category":"Community Entrepreneurship
+                    Support","scheme___platform":"Annasaheb Patil Economically Backward Development Corporation
+                    APAM","level":"Maharashtra","el...
+RawContent        : HTTP/1.1 200 OK
+                    Content-Length: 10668
+                    Content-Type: application/json
+                    Date: Sat, 20 Jun 2026 02:43:03 GMT
+                    Server: uvicorn
+
+                    {"schemes":[{"scheme_id":"SM002","need_category":"Community Entrepreneur...
+RawContentLength  : 10668
+
+NOTE: This endpoint returned 500 on first attempt due to NaN float values in
+parquet data failing JSON serialisation. Fixed by replacing df.to_dict()
+with a safe() converter function in endpoints/lookups.py that maps
+NaN/Inf/numpy types to None before serialisation.
+
+------------------------------------------------------------
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> curl http://localhost:8001/territory/T1
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"territory_id":"T1","profile":{"territory_id":"T1","locality":"MSEB Colony, Santacruz
+                    West","data_quality_tier":"High","sub_ward_section":"Sub-Ward 102 - Santacruz
+                    West","pop_2023":"5,000","househo...
+RawContent        : HTTP/1.1 200 OK
+                    Content-Length: 1282
+                    Content-Type: application/json
+                    Date: Sat, 20 Jun 2026 02:30:51 GMT
+                    Server: uvicorn
+
+                    {"territory_id":"T1","profile":{"territory_id":"T1","locality":"MSEB Colo...
+RawContentLength  : 1282
+
+------------------------------------------------------------
+
+== FINAL STATUS ==
+
+  /health        200 OK  ✓
+  /retrieve      200 OK  ✓  (3 reranked chunks returned)
+  /schemes       200 OK  ✓  (5 entrepreneurship schemes, 10,668 bytes)
+  /territory/T1  200 OK  ✓  (full profile returned)
+
+  Component 1 — Saksham Intelligence API — COMPLETE
+  Server: http://0.0.0.0:8001
+  Python: 3.11.9 (.venv311)
+  Chunks indexed: 251
+  Schemes loaded: 40
+  Territories loaded: 108
+
+**********************
+End of Step 5 log
+**********************

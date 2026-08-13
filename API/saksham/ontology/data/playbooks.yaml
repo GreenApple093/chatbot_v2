@@ -1,0 +1,231 @@
+# =============================================================================
+# Saksham Ontology — playbooks.yaml (v0.1)
+# Source: Intelligence Ontology v0.2 §7 (Pipeline), §8 (Playbooks),
+#         §9 (Response Contract + Confidence Tiers).
+# One playbook per Action code. The engine executes steps in order; a step
+# runs only if its `when` condition holds. Every evidence item is tagged with
+# the tier of its source so confidence assessment is mechanical.
+# NOTE: params marked WIRE_IN_STEP_4 bind to the real signatures in
+# endpoints/db_analytics.py once that file is shared.
+# =============================================================================
+version: 0.1
+
+globals:
+  intelligence_api_base: "http://localhost:8001"
+  min_aggregation: 5              # suppress or widen any cohort below this
+  territory_masking: "n_surveyed < 30 -> masked profile (Component 1 rule)"
+  locality_confidence:
+    high: 0.90                    # exact / near-exact gazetteer match
+    medium: 0.75                  # alias / fuzzy / landmark match
+    below_medium: parent_fallback_then_ward_aggregate_then_disclose
+  as_of_dates:
+    candidate_base: "2026-06-24"        # Milestone 4 cut (refresh when re-loaded)
+    collector_headline: "2026-07-07"    # Collector Snapshot supersedes headline counts
+
+endpoints:   # bound to verified signatures in endpoints/db_analytics.py, 12 Jul 2026
+  retrieve:
+    method: POST
+    path: /retrieve
+    body: [query, top_k]
+  schemes:
+    method: GET
+    path: /schemes
+    params: [sector, need_category, level, status]   # substring filters; status default Active
+  territory:
+    method: GET
+    path: "/territory/{code}"        # T1..T108; n_surveyed<30 returns masked profile
+  db_area:
+    method: GET
+    path: "/db/area/{locality}"
+    binding: "exact area-insights locality string (gazetteer bindings.area_locality) or a region name; endpoint falls back to region-level aggregation internally, 404 if neither"
+  db_candidate_agg:
+    method: GET
+    path: /db/candidate/aggregate
+    params:
+      territory: "either exact 'Territory N' (candidate_territory_values) OR any free text -> LIKE match on street_and_locality_name (candidate_street_like binding; this is how Gazdhar Bandh's ~38k records are reached)"
+      age_group: "exact match, e.g. '18 to 25'"
+      gender: "e.g. Female / Male"
+      employment_status: "substring on employment_status_normalised, e.g. 'unemployed'"
+    returns: "total_candidates, high_job_ready, high_gig_ready, high_digital, financially_stable, unemployed_count, employed_count; n<5 suppressed"
+  db_employer_search:
+    method: GET
+    path: /db/employer/search
+    params: [sector, locality, eqi_tier, limit]      # limit<=30
+  db_institute_search:
+    method: GET
+    path: /db/institute/search
+    params: [locality, sector, iqi_tier, h_west_only, limit]
+
+data_realities:   # verified against live Aurora, 12 Jul 2026 - planners MUST respect these
+  - "tbl_analytics_area_insights_dev holds ~6 report runs per locality (804 rows). /db/area uses LIMIT 1 without ORDER BY report_run_date DESC -> may return a stale run. One-line SQL fix scheduled in Step 4."
+  - "tbl_institutes_cleaned_dev.locality is NULL for all 89 rows -> NEVER filter institutes by locality; bind by sector only (h_west_only flag still applies)."
+  - "tbl_employers_cleaned_dev.near_hwest_street is NULL for 906/996 rows -> employer locality filter is weak; prefer sector filter, treat locality as best-effort."
+  - "candidate territory_name holds 'Territory 1'..'Territory 108' (103 distinct, ~4.5k NULL); ward/locality names only match via the street free-text branch."
+  - "tbl_analytics_dataset_dev has 153,325 rows -> more than one row per candidate (44,982 identified); aggregate counts are row-level until dedup keys confirmed - present as 'records' not 'people' where exactness matters, or confirm dedup in Step 4."
+
+
+# -----------------------------------------------------------------------------
+# Shared step: territory resolution (runs during Stage 1 intake for ANY query
+# with a location reference — implements Hyperlocal Territory Context doc)
+# -----------------------------------------------------------------------------
+territory_resolution:
+  steps:
+    - resolve via gazetteer (canonical + aliases + fuzzy, rapidfuzz)
+    - if high/medium confidence -> attach {locality, region, territory_ids}
+    - if below medium -> Case 1 parent fallback (use region, mark inferred_match)
+    - if parent unknown -> Case 2 ward aggregate (H/West) + disclose unresolved
+    - never guess, never fabricate a territory (Case 3)
+  disclosure_chunk_id: LOCALITY-UNRESOLVED   # keeps the Response-Quality fix
+
+# -----------------------------------------------------------------------------
+playbooks:
+
+  IDN:   # Identify — lists of entities (v0.2 §8.1)
+    steps:
+      - id: direct_filter
+        endpoint: db_candidate_agg          # or employer/institute search per subject
+        bind: {filters: from_resolved_slots, min_group: "{globals.min_aggregation}"}
+        tier: G1
+        role: primary_list
+      - id: proxy_expand
+        when: direct_filter empty OR criterion has no direct column
+        action: relations.proxy_map lookup -> re-filter on proxy columns
+        tier: I1
+        role: probable_list
+        must: disclose proxy chain in answer
+      - id: matching_model
+        when: candidate-vs-job-role or candidate-vs-course identification
+        action: >
+          Matching Engine L1/L2 NOT BUILT (roadmap 2C/2D). Per Reasoning Chain
+          Annexure: LLM reasons over the retrieved fields instead. Tag I1,
+          never G2. Split into high-match / moderate-match bands; never
+          suppress the moderate band silently.
+        tier: I1
+    persona_gate: apply disclosure rules before emitting anything name-like
+    output: counts + attribute profile of the matched set (aggregate by default)
+
+  DSC:   # Describe / project (v0.2 §8.2)
+    steps:
+      - id: tier_a_check
+        endpoint: retrieve
+        bind: {query: normalised_query, top_k: 6}
+        tier: A
+        role: precomputed_answer
+        exit_rule: "If a Tier A chunk answers at the requested granularity — quote it and stop."
+      - id: territory_evidence
+        when: territory resolved
+        endpoint: db_area                   # falls back to /territory/{code} then parquet profile
+        tier: C_G1
+      - id: cohort_aggregation
+        when: cohort or candidate subject
+        endpoint: db_candidate_agg
+        bind: {filters: cohort_definition, group_by: requested_dimension}
+        tier: G1
+      - id: tier_d_enrich
+        endpoint: retrieve
+        bind: {query: "context: {topic} best practice / framework", top_k: 3}
+        tier: D
+        role: context_only
+    projection_branch:
+      when: projected flag set
+      steps:
+        - use stored model outputs first (predicted_* columns in area insights) -> G2
+        - else proxy_map adjacency projection -> I1
+        - state a RANGE with high/moderate split, never a point estimate
+        - name the model or proxy chain and the assumptions
+
+  CMP:   # Compare (v0.2 §8.2)
+    steps:
+      - resolve EVERY territory/cohort independently (Hyperlocal Workflow C —
+        never merge before retrieval)
+      - run DSC core steps per side
+      - hold comparison dimensions constant; disclose any base/method difference
+        (e.g. different n_surveyed, masked territory, different answered base)
+    output: dimension-by-dimension comparison + which side each claim favours
+
+  RCM:   # Recommend (v0.2 §8.3) — the Category B workhorse
+    steps:
+      - id: tier_a_check
+        endpoint: retrieve
+        bind: {query: normalised_query, top_k: 6}
+        exit_rule: "Existing Tier A recommendation covering this cohort/territory/programme? Use it as the spine."
+      - id: territory_profile
+        when: territory resolved
+        endpoint: db_area
+        tier: C_G1
+      - id: cohort_evidence
+        endpoint: db_candidate_agg
+        bind: {filters: territory+cohort, fields: [skills, preferred_sectors, preferred_job_roles, barriers, willing_to_join_course, education, digital_tier]}
+        tier: G1
+      - id: demand_side
+        endpoint: db_employer_search
+        bind: {sector_or_role: from_cohort_top_sectors}
+        tier: G1
+        caveat: self_selected_sample_not_ward_inventory
+      - id: supply_side
+        endpoint: db_institute_search
+        bind: {course_or_role: from_cohort_top_sectors, locality: resolved}
+        tier: G1
+        caveat: self_selected_sample; placement rates self-reported
+      - id: scheme_layer
+        endpoint: schemes
+        bind: {need_category: mapped_from_intent, status: Active}
+        tier: D_G1
+      - id: best_practice
+        endpoint: retrieve
+        bind: {query: "best practice {programme_type} design timing duration", top_k: 4}
+        tier: D
+      - id: chain_assembly
+        action: order evidence along relations.causal_chains (e.g. barriers -> timing/format; wage gap -> stipend/credential)
+    partial_rule: >
+      If Tiers A–D cannot support a FULL recommendation, produce a PARTIAL one
+      grounded in what exists and complete the frame with F1 general knowledge,
+      explicitly declared (v0.2 §8.3). Never a flat refusal on core domain.
+    persona_frames:
+      district_administration: policy / programme scale
+      employer: operational actions (onboarding, wage progression, transport, grievance, upskilling)
+      institution: course design, delivery mode, timing, employer linkage
+
+  EXP:   # Explain (v0.2 §8.4)
+    steps:
+      - "confirm the observation first (Tier A chunk or fresh aggregation); if the premise is false, say so with the correct figure"
+      - "enumerate candidate drivers from relations.causal_chains + entity attributes"
+      - "test each driver against data where a field exists (G1); mark untestable drivers I1/F1"
+      - "present RANKED drivers with per-driver confidence — never a single cause"
+      - "per Reasoning Chain Example 2: list causes stated BY the cohort itself (barriers/challenges fields) first, then drivers derived by reasoning"
+
+# -----------------------------------------------------------------------------
+confidence_tiers:   # v0.2 §9.2 — every material claim carries exactly one
+  G1:
+    name: Grounded
+    trigger: "Tier A extract or straightforward aggregation with no proxy fields"
+    present: "stated plainly, with citation"
+  G2:
+    name: Modelled
+    trigger: "stored/predicted model output (predicted_* columns, EQI/IQI, readiness scores)"
+    present: "model name + uncertainty band where available"
+  I1:
+    name: Inferred
+    trigger: "proxy fields or correlation reasoning inside the entity ontology"
+    present: "proxy chain disclosed, framed as an estimate"
+  F1:
+    name: Fallback
+    trigger: "grounded and inferred exhausted; general knowledge completes the answer"
+    present: "explicitly marked, anchored to at least one grounded parameter"
+  R1:
+    name: Refuse
+    trigger: out_of_scope AND no livelihood-adjacent reframe available (rare by design)
+    exact_wording: >
+      Livelihood Intelligence is unable to provide required response to this
+      query right now. We request manual intervention to handle this query.
+
+response_contract:   # v0.2 §9.1 — fixed order; sections may be short/absent
+  order: [direct_answer, evidence, confidence, caveats, next_actions, citations]
+  rules:
+    - 'No boilerplate opener ("Based on the verified Saksham data...") — removed in Response-Quality fix, stays removed.'
+    - 'Counsellor sign-off line ONLY when the recommendation carries financial/legal/safety consequence (UI footer covers the rest).'
+    - 'Single-source evidence -> explicitly flagged non-generalisable.'
+    - '"(estimate)" suffix on every modelled/imputed figure (Constitution rule 3).'
+    - 'Numbers copied exactly from evidence (temperature 0.1 discipline).'
+    - 'Every response carries the as_of date of its base; Collector Snapshot (7 Jul 2026) supersedes Milestone headline counts and the answer can explain the two bases if asked.'
+    - 'Multi-intent answers make the decomposition visible (§6.5).'

@@ -1,0 +1,118 @@
+# =============================================================================
+# Saksham Ontology — intents.yaml (v0.1)
+# Source: Intelligence Ontology v0.2 §5 (Personas), §6 (Intent Taxonomy).
+# Intent = Action.Subject (+ domain soft attribute). Classification is
+# deterministic keyword/regex scoring — zero LLM calls, zero rate-limit cost.
+# Rule from Master Document Ontology: "Do not be strict... match to the
+# nearest, even if matching is not perfect." Nothing is left unclassified.
+# =============================================================================
+version: 0.1
+
+actions:
+  IDN:
+    name: Identify
+    does: Return a list of specific entities matching criteria.
+    patterns:
+      - '\b(list|identify|shortlist|find (me )?(all|the)?|which (candidates|employers|institut\w+|areas|localities))\b'
+      - '\bwho (are|all)\b'
+      - '\bgive (me )?(a )?(list|names)\b'
+  DSC:
+    name: Describe
+    does: Factual summary of an entity, cohort or territory. Projections are DSC with an uncertainty band, not a separate action.
+    patterns:
+      - '\b(what is|what are|how many|how much|profile|describe|overview|status|share|rate|distribution|percentage|average|median|statistics?)\b'
+    projected_flags:
+      - '\b(predict|forecast|projection|will|future|next \d+ (years?|months?)|by 20\d\d|expected to|estimate)\b'
+  CMP:
+    name: Compare
+    does: Structured comparison across entities/cohorts on held-constant dimensions.
+    patterns:
+      - '\b(compare|versus|vs\.?|difference between|better than|higher than|lower than|rank(ing)?|top \d+|worst|best perform)\b'
+  RCM:
+    name: Recommend
+    does: Proposed action or policy for the asker, grounded in evidence.
+    patterns:
+      - '\b(recommend|suggest|propose|should (we|the|i)|what (course|program|scheme|policy|intervention)s? (to|should)|design|how (do|can|should) we|advise|what would be the most relevant|standardi[sz]e)\b'
+  EXP:
+    name: Explain
+    does: Reasoning or drivers behind an observed pattern. Ranked drivers, never a single cause.
+    patterns:
+      - '\b(why|reason(s)? (for|behind)|what causes?|what drives|explain (why|the)|driver)\b'
+
+action_tiebreak:
+  # A query may match several actions; priority when scores tie:
+  order: [EXP, RCM, CMP, IDN, DSC]
+  default: DSC   # nothing matched → Describe (never unclassified)
+
+subjects:
+  candidate:    {cues: ['\bcandidate', '\bresident', '\bpeople\b', '\bperson', '\byouth', '\bindividual', '\bworker']}
+  cohort:       {cues: ['\bwomen\b', '\bfemale', '\bmen\b', '\bhomemaker', '\bpwd\b', '\bdisab', '\bunemployed', '\bstudents?\b', '\bmigrant', '\byouth\b', 'aged? \d+', '\bgirls?\b', '\bboys?\b']}
+  household:    {cues: ['\bhousehold', '\bfamil(y|ies)', '\bchawl\b(?! )']}
+  employer:     {cues: ['\bemployer', '\bcompan(y|ies)', '\bbusiness', '\bestablishment', '\bhiring\b', '\brecruit', '\bfirms?\b']}
+  institution:  {cues: ['\binstitut', '\btraining (cent|provider)', '\biti\b', '\bcollege', '\bskill(ing)? (cent|provider)']}
+  territory:    {cues: [GAZETTEER_HIT, '\bward\b', '\barea\b', '\blocalit', '\bterritor', '\bneighbourhood', '\bpincode']}
+  sector:       {cues: [SECTOR_VOCAB_HIT, '\bsector\b', '\bindustr']}
+  programme:    {cues: ['\bcourse', '\bprogram(me)?s?\b', '\btraining\b', '\bcurriculum', '\bbatch']}
+  scheme:       {cues: ['\bscheme', '\bsubsid', '\byojana', '\bbenefit', '\bpmkvy|pmegp|ddu-?gky|naps|mudra\b']}
+  model:        {cues: ['\bhow do you\b', '\byour (data|model|system|sources)', '\bwhat can you\b', '\bmethodolog']}
+subject_rules:
+  multi_subject: allowed          # e.g. RCM.Programme + RCM.Scheme
+  default: cohort                 # livelihood questions with no subject cue → cohort (ward-wide)
+
+domains:
+  livelihood_core:
+    definition: Directly about earning, employment, self-employment, skilling, education pathways.
+  livelihood_adjacent:
+    definition: >
+      Socio-economic parameters that materially influence livelihood: health,
+      housing tenure, financial vulnerability, digital access, consumption,
+      crime-as-it-relates-to-society, psychology related to livelihood.
+  out_of_scope:
+    definition: >
+      NOTHING related to socio-economic, livelihood, consumption, societal-crime
+      or livelihood-psychology parameters (v0.2 §9.2 R1 — deliberately narrow).
+    examples: [partisan political sentiment, sports results, entertainment gossip, legal advice, medical advice]
+  tiebreak:
+    core_vs_adjacent: treat_as_core_and_answer
+    adjacent_vs_out_of_scope: treat_as_adjacent_and_answer_with_pivot
+  behaviour:
+    livelihood_core:      {fallback_F1: allowed_with_declaration, pivot: not_needed}
+    livelihood_adjacent:  {fallback_F1: allowed, pivot: allowed_with_disclosure}
+    out_of_scope:         {fallback_F1: forbidden, response: R1_scope_statement}
+
+personas:
+  default: district_administration
+  district_administration:
+    cues: ['\bcollector', '\bdistrict', '\bpolicy', '\bward officer', '\badministration']
+    disclosure: aggregates_by_default; beneficiary identification only via controlled channel
+  employer:
+    cues: ['\bwe (hire|are hiring|recruit)', '\bour (company|firm|factory|staff|employees)']
+    disclosure: no_named_candidates_in_chat; aggregate profiles only
+  institution:
+    cues: ['\bour (institute|college|centre|center|students|learners)', '\bwe train']
+    disclosure: no_named_candidates_in_chat; aggregate demand data allowed
+  note: >
+    Pre-defined prompt (Master doc): default account is the District Collector
+    of Mumbai Suburban; all questions assumed from that office unless cues say
+    otherwise.
+
+decomposition:
+  split_on:
+    - '\balso[,]? '
+    - '; and '
+    - '\band (design|recommend|suggest|explain|compare|list)\b'
+    - '\?\s+(?=[A-Z])'      # question mark followed by a new sentence
+  rule: >
+    Each atomic sub-query gets its own Action.Subject and its own playbook run;
+    answers are assembled into one response and the decomposition is made
+    visible to the asker (§6.5).
+
+worked_classifications:   # frozen examples for classifier tests (from §6.4)
+  - {q: "List women aged 25 to 35 in Khar Danda with tailoring skills.",          intent: IDN.candidate, domain: core}
+  - {q: "What is the retention profile of hospitality employers hiring from Bandra West?", intent: DSC.employer, domain: core}
+  - {q: "Compare course completion rates between Gazdhar Bandh and Khotwadi.",    intent: CMP.programme, domain: core}
+  - {q: "How many H/West residents may be interested in an EV career?",           intent: DSC.cohort, projected: true, domain: core}
+  - {q: "What skill programme should we run in Gazdhar Bandh, and how should it be structured?", intent: [RCM.programme, RCM.scheme], domain: core}
+  - {q: "Why is candidate readiness lower in Khotwadi than the ward average?",    intent: EXP.cohort, domain: core}
+  - {q: "What is the average family size in Bandra West?",                        intent: DSC.household, domain: adjacent}
+  - {q: "What is the local political sentiment in Bandra West?",                  intent: DSC.territory, domain: out_of_scope}

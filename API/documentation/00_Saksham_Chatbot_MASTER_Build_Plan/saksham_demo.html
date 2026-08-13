@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saksham — H/West Ward Livelihood Assistant</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg:           #f7f6f3;
+    --bg-elevated:  #ffffff;
+    --sidebar-bg:   #efede8;
+    --surface:      #ffffff;
+    --surface-2:    #f1efe9;
+    --surface-3:    #e7e4dc;
+    --border:       #dcd8ce;
+    --border-soft:  #e6e3da;
+    --text:         #2c2b28;
+    --text-muted:   #6e6b63;
+    --text-dim:     #a3a094;
+    --accent:       #f97316;
+    --accent-hover: #ea580c;
+    --accent-dim:   rgba(249,115,22,0.10);
+    --green:        #16a34a;
+    --green-dim:    rgba(22,163,74,0.10);
+    --red:          #dc2626;
+    --red-dim:      rgba(220,38,38,0.08);
+    --shadow:       0 2px 12px rgba(60,55,45,0.08);
+    --shadow-lg:    0 6px 28px rgba(60,55,45,0.12);
+    --radius-sm:    8px;
+    --radius:       12px;
+    --radius-lg:    18px;
+    --mono:         'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  button { font-family: inherit; cursor: pointer; }
+  textarea { font-family: inherit; resize: none; }
+  textarea:focus, button:focus { outline: none; }
+
+  /* ── App shell ──────────────────────────────────── */
+  .app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── Sidebar ────────────────────────────────────── */
+  .sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    padding: 14px 10px;
+    overflow-y: auto;
+  }
+
+  .new-chat-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s;
+  }
+  .new-chat-btn:hover { border-color: rgba(249,115,22,0.4); }
+
+  .new-project-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    margin-bottom: 14px;
+  }
+
+  .sidebar-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 10px;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-section { margin-bottom: 12px; }
+
+  .project-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .chat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: background 0.12s;
+  }
+  .chat-row:hover { background: var(--surface-2); }
+  .chat-row.active { background: var(--surface-3); color: var(--text); }
+  .chat-row span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .add-chat-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px 6px 24px;
+    border-radius: 8px;
+    font-size: 12px;
+    background: transparent;
+    color: var(--text-dim);
+    border: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 12px 10px 4px;
+    font-size: 10.5px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ── Main column ────────────────────────────────── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* ── Header ─────────────────────────────────────── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 20px;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 12px; }
+
+  .icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 6px;
+    border-radius: 7px;
+    display: flex;
+  }
+
+  .brand-block { display: flex; align-items: center; gap: 10px; }
+
+  .avatar {
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .brand-name { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 10.5px; color: var(--text-muted); }
+
+  .header-right { display: flex; align-items: center; gap: 8px; }
+
+  .theme-btn {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .expert-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(249,115,22,0.4);
+  }
+
+  /* ── Messages ───────────────────────────────────── */
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    padding: 26px 24px 8px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .msg-row-user {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 22px;
+  }
+
+  .bubble-user {
+    max-width: 78%;
+    padding: 11px 16px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(249,115,22,0.22);
+    border-radius: var(--radius) var(--radius) 4px var(--radius);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .msg-row-assistant {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    align-items: flex-start;
+  }
+
+  .assistant-body { flex: 1; min-width: 0; }
+
+  .assistant-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
+  }
+
+  .assistant-name { font-weight: 700; font-size: 13.5px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-weight: 600;
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid rgba(22,163,74,0.25);
+  }
+
+  /* ── Markdown content ───────────────────────────── */
+  .content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 16px 0 6px;
+  }
+  .content h3:first-child { margin-top: 0; }
+  .content p { margin-bottom: 10px; }
+  .content ul { padding-left: 22px; margin: 6px 0 12px; }
+  .content li { margin-bottom: 6px; }
+  .content li::marker { color: var(--accent); }
+  .content strong { color: var(--text); font-weight: 700; }
+
+  .content table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    margin: 14px 0;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-elevated);
+  }
+  .content th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    padding: 9px 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .content td { padding: 9px 13px; border-bottom: 1px solid var(--border-soft); }
+  .content tr:last-child td { border-bottom: none; }
+
+  /* ── Sources (collapsible) ──────────────────────── */
+  .sources-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-weight: 500;
+    margin-top: 12px;
+  }
+
+  .sources-list { margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+
+  .source-item {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 5px 0 5px 11px;
+    border-left: 2px solid var(--accent);
+    font-family: var(--mono);
+    line-height: 1.5;
+  }
+
+  /* ── Grounding verification panel ───────────────── */
+  .verify-panel {
+    margin-top: 12px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+
+  .verify-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .verify-score {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .verify-body {
+    padding: 10px 13px 12px 31px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12.5px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .verify-row { display: flex; gap: 8px; color: var(--text-muted); }
+  .verify-row .k { min-width: 88px; color: var(--text-dim); }
+  .verify-row .v-good { color: var(--green); }
+
+  /* ── Per-response actions ───────────────────────── */
+  .actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .action-btn:hover { border-color: var(--text-dim); color: var(--text); }
+  .action-btn.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: rgba(249,115,22,0.35);
+  }
+
+  /* ── Welcome hero ───────────────────────────────── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 18px 0 8px;
+  }
+
+  .hero p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    max-width: 470px;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 550px;
+  }
+
+  .hero-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 15px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s;
+  }
+  .hero-card:hover { border-color: rgba(249,115,22,0.45); }
+  .hero-card .title { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .hero-card .prompt { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+
+  /* ── Composer ───────────────────────────────────── */
+  .composer-wrap {
+    padding: 10px 24px 20px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .file-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+
+  .file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border-soft);
+  }
+
+  .composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 12px 12px 16px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .composer-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .composer-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.55;
+    max-height: 140px;
+  }
+
+  .composer-input::placeholder { color: var(--text-dim); }
+
+  .send-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: var(--accent);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: background 0.15s;
+  }
+  .send-btn:hover { background: var(--accent-hover); }
+  .send-btn:disabled { background: var(--surface-3); cursor: not-allowed; }
+
+  .composer-hint {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  /* ── Typing indicator ───────────────────────────── */
+  .typing-row { display: flex; gap: 12px; margin-bottom: 22px; align-items: flex-start; }
+  .typing-dots { display: flex; gap: 5px; align-items: center; padding-top: 5px; }
+  .typing-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  .typing-label { font-size: 12.5px; color: var(--text-dim); margin-left: 6px; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .anim-in { animation: fadeSlideIn 0.3s ease forwards; }
+
+  /* ── Demo banner ────────────────────────────────── */
+  .demo-banner {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 7px 20px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .demo-banner b { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <button class="new-chat-btn" onclick="resetDemo()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      New chat
+    </button>
+    <button class="new-project-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      New project
+    </button>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Projects</div>
+      <div class="project-row">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>Ashwin Sir Demo</span>
+      </div>
+      <div style="padding-left:14px;">
+        <div class="chat-row">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Scheme eligibility check</span>
+        </div>
+        <button class="add-chat-btn">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Add chat
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Chats</div>
+      <div class="chat-row active" id="activeChatRow">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span id="activeChatTitle">New chat</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      Saksham &middot; H/West Ward<br>Sapio Analytica
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="brand-block">
+          <div class="avatar" style="width:30px;height:30px;font-size:13px;">S</div>
+          <div>
+            <div class="brand-name" id="headerTitle">Saksham</div>
+            <div class="brand-sub">H/West Ward &middot; Mumbai Suburban</div>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="theme-btn" title="Toggle theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+        <div class="expert-toggle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Expert mode
+        </div>
+      </div>
+    </header>
+
+    <div class="demo-banner"><b>Demo mode</b> &nbsp;&middot;&nbsp; Select a sample prompt below to see a real system response</div>
+
+    <!-- Messages -->
+    <div class="messages" id="messages">
+      <div class="hero anim-in" id="hero">
+        <div class="avatar" style="width:52px;height:52px;font-size:22px;">S</div>
+        <h1>Namaskar, I am Saksham</h1>
+        <p>Your H/West Ward livelihood assistant — grounded in verified survey data from Bandra West, Khar West, Santacruz West, and Juhu.</p>
+        <div class="hero-grid">
+          <button class="hero-card" onclick="runDemo('What is the employment profile of Khar West?')">
+            <span class="title">Employment profile</span>
+            <span class="prompt">What is the employment profile of Khar West?</span>
+          </button>
+          <button class="hero-card" onclick="fillInput('Which government schemes help unemployed youth start a business?')">
+            <span class="title">Government schemes</span>
+            <span class="prompt">Which government schemes help unemployed youth start a business?</span>
+          </button>
+          <button class="hero-card" onclick="fillInput('Which institutes offer beauty courses in H-West?')">
+            <span class="title">Training institutes</span>
+            <span class="prompt">Which institutes offer beauty courses in H-West?</span>
+          </button>
+          <button class="hero-card" onclick="fillInput('How many unemployed candidates are there in Khar West?')">
+            <span class="title">Candidate insights</span>
+            <span class="prompt">How many unemployed candidates are there in Khar West?</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Composer -->
+    <div class="composer-wrap">
+      <div class="composer">
+        <button class="composer-icon-btn" title="Attach files">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <textarea
+          class="composer-input"
+          id="inputField"
+          rows="1"
+          placeholder="Ask about skills, schemes, or employment in H/West Ward..."
+        ></textarea>
+        <button class="composer-icon-btn" title="Voice input">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+        </button>
+        <button class="send-btn" onclick="runDemo()" title="Send">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+      <div class="composer-hint">All answers cite verified H/West data &middot; Recommendations require counsellor sign-off</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function fillInput(text) {
+    document.getElementById('inputField').value = text;
+    document.getElementById('inputField').focus();
+  }
+
+  function resetDemo() {
+    document.getElementById('messages').innerHTML = document.getElementById('hero').outerHTML;
+    document.getElementById('inputField').value = '';
+    document.getElementById('headerTitle').textContent = 'Saksham';
+    document.getElementById('activeChatTitle').textContent = 'New chat';
+  }
+
+  function copyAnswer(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.innerHTML;
+      btn.classList.add('active');
+      btn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Copied';
+      setTimeout(() => { btn.classList.remove('active'); btn.innerHTML = original; }, 1600);
+    });
+  }
+
+  function toggleSources(btn) {
+    const panel = btn.nextElementSibling;
+    const isOpen = panel.style.display === 'flex';
+    panel.style.display = isOpen ? 'none' : 'flex';
+  }
+
+  function toggleVerify(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.style.display === 'block';
+    body.style.display = isOpen ? 'none' : 'block';
+    chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+  }
+
+  function toggleThumb(btn, group) {
+    const buttons = btn.parentElement.querySelectorAll('.thumb-btn');
+    const wasActive = btn.classList.contains('active');
+    buttons.forEach(b => b.classList.remove('active'));
+    if (!wasActive) btn.classList.add('active');
+  }
+
+  function runDemo(overrideText) {
+    const messages = document.getElementById('messages');
+    const inputField = document.getElementById('inputField');
+    const question = overrideText || inputField.value.trim() || 'What is the employment profile of Khar West?';
+
+    // Remove hero if present
+    const hero = document.getElementById('hero');
+    if (hero) hero.remove();
+
+    document.getElementById('headerTitle').textContent = question.length > 40 ? question.slice(0, 40) + '...' : question;
+    document.getElementById('activeChatTitle').textContent = document.getElementById('headerTitle').textContent;
+
+    const userRow = document.createElement('div');
+    userRow.className = 'msg-row-user anim-in';
+    userRow.innerHTML = `<div class="bubble-user"></div>`;
+    userRow.querySelector('.bubble-user').textContent = question;
+    messages.appendChild(userRow);
+    messages.scrollTop = messages.scrollHeight;
+
+    inputField.value = '';
+
+    const typingRow = document.createElement('div');
+    typingRow.className = 'typing-row anim-in';
+    typingRow.id = 'typingRow';
+    typingRow.innerHTML = `
+      <div class="avatar" style="width:28px;height:28px;font-size:12px;">S</div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+      <span class="typing-label">Retrieving verified data...</span>
+    `;
+    messages.appendChild(typingRow);
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(() => {
+      document.getElementById('typingRow').remove();
+
+      const answerText = "Employment Profile — Khar West\\n\\nTotal candidates surveyed: 31,111. Localities covered: 216. Average skill-readiness score: 6.38 out of 10. Job-readiness prevalence: 14.4%. Financial-constraint prevalence: 12.5%. Predicted training uptake: High. Employment-intervention priority: 2.6 out of 10.\\n\\nPreferred sectors: Information Technology & ITeS, Retail & Wholesale Trade, Construction & Infrastructure.\\n\\nPreferred roles: Customer Service, Office Assistant, Retail Assistant.\\n\\nKhar West shows a high predicted training uptake rate with the most common barrier cluster being Mixed Barriers Review, indicating residents are willing to upskill but face overlapping logistical, financial, and confidence barriers.";
+
+      const responseRow = document.createElement('div');
+      responseRow.className = 'msg-row-assistant anim-in';
+      responseRow.innerHTML = `
+        <div class="avatar" style="width:28px;height:28px;font-size:12px;">S</div>
+        <div class="assistant-body">
+          <div class="assistant-header">
+            <span class="assistant-name">Saksham</span>
+            <span class="badge">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified 100%
+            </span>
+          </div>
+
+          <div class="content">
+            <h3>Employment Profile &mdash; Khar West</h3>
+            <table>
+              <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Total candidates surveyed</td><td><strong>31,111</strong></td></tr>
+                <tr><td>Localities covered</td><td>216</td></tr>
+                <tr><td>Average skill-readiness score</td><td>6.38 / 10</td></tr>
+                <tr><td>Job-readiness prevalence</td><td>14.4%</td></tr>
+                <tr><td>Financial-constraint prevalence</td><td>12.5%</td></tr>
+                <tr><td>Predicted training uptake</td><td>High</td></tr>
+                <tr><td>Employment-intervention priority</td><td>2.6 / 10</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Preferred Employment Sectors</h3>
+            <ul>
+              <li>Information Technology &amp; ITeS (IT-ITeS)</li>
+              <li>Retail &amp; Wholesale Trade</li>
+              <li>Construction &amp; Infrastructure</li>
+            </ul>
+
+            <h3>Preferred Job Roles</h3>
+            <ul>
+              <li>Customer Service</li>
+              <li>Office Assistant</li>
+              <li>Retail Assistant</li>
+            </ul>
+
+            <h3>Key Insight</h3>
+            <p>Khar West shows a <strong>high predicted training uptake rate</strong> with the most common barrier cluster being <em>Mixed Barriers Review</em> &mdash; indicating residents are willing to upskill but face overlapping logistical, financial, and confidence barriers that require a bundled intervention approach.</p>
+          </div>
+
+          <button class="sources-toggle" onclick="toggleSources(this)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            1 source
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="sources-list" style="display:none;">
+            <div class="source-item">AWS Aurora &mdash; tbl_analytics_area_insights_dev</div>
+          </div>
+
+          <div class="verify-panel">
+            <button class="verify-header" onclick="toggleVerify(this)">
+              <svg class="chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transition:transform 0.18s;"><polyline points="9 18 15 12 9 6"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Grounding verification
+              <span class="verify-score">100%</span>
+            </button>
+            <div class="verify-body" style="display:none;">
+              <div class="verify-row"><span class="k">Judge model</span><span style="font-family:var(--mono);font-size:11.5px;">nemotron-3-super (NVIDIA)</span></div>
+              <div class="verify-row"><span class="k">Method</span><span>Every claim cross-checked against retrieved source chunks</span></div>
+              <div class="verify-row"><span class="k">Verdict</span><span class="v-good">All claims grounded in retrieved sources.</span></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="action-btn" onclick="copyAnswer(this, \`${answerText.replace(/`/g, '\\`')}\`)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button class="action-btn" onclick="runDemo('${question.replace(/'/g, "\\'")}')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.5 9A9 9 0 0 0 5.6 5.6L1 10m22 4-4.6 4.4A9 9 0 0 1 3.5 15"/></svg>
+              Retry
+            </button>
+            <button class="action-btn thumb-btn" onclick="toggleThumb(this)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 7a2 2 0 0 1-1.9 1.4H7V10l4-8a2.4 2.4 0 0 1 4 1.9z"/></svg>
+            </button>
+            <button class="action-btn thumb-btn" onclick="toggleThumb(this)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-4 8a2.4 2.4 0 0 1-4-1.9z"/></svg>
+            </button>
+          </div>
+        </div>`;
+      messages.appendChild(responseRow);
+      messages.scrollTop = messages.scrollHeight;
+    }, 2000);
+  }
+
+  document.getElementById('inputField').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      runDemo();
+    }
+  });
+</script>
+</body>
+</html>

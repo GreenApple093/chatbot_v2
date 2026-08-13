@@ -1,0 +1,34 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260622023944
+Username: DESKTOP-RQJVMU7\RC
+RunAs User: DESKTOP-RQJVMU7\RC
+Configuration Name: 
+Machine: DESKTOP-RQJVMU7 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 38620
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\Step_4_log.txt
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) python -c "from translate import to_english, from_english; print('translate OK')"
+translate OK
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) python -c "from translate import to_english; print(to_english('What courses are available in Santacruz West?'))"
+('What courses are available in Santacruz West?', 'en')
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) python -c "from translate import to_english; print(to_english('Khar West madhye konkte course aahet?'))"
+('Khar West madhye konkte course aahet?', 'en')
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260622024115
+**********************

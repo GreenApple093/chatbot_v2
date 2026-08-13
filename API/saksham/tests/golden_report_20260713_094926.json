@@ -1,0 +1,208 @@
+{
+ "golden_version": "1.1",
+ "run_at": "2026-07-13T09:49:26.304037",
+ "mode": "live",
+ "pass": 22,
+ "waived": 0,
+ "hard_failures": 0,
+ "results": [
+  {
+   "id": 1,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 51.0,
+   "answer_chars": 2851
+  },
+  {
+   "id": 2,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 49.22,
+   "answer_chars": 3416
+  },
+  {
+   "id": 3,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.68,
+   "answer_chars": 2310
+  },
+  {
+   "id": 4,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 27.15,
+   "answer_chars": 2055
+  },
+  {
+   "id": 5,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 48.38,
+   "answer_chars": 1805
+  },
+  {
+   "id": 6,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 23.69,
+   "answer_chars": 2018
+  },
+  {
+   "id": 7,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 26.07,
+   "answer_chars": 1969
+  },
+  {
+   "id": 8,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 22.23,
+   "answer_chars": 1460
+  },
+  {
+   "id": 9,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 43.06,
+   "answer_chars": 3881
+  },
+  {
+   "id": 10,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 27.82,
+   "answer_chars": 3355
+  },
+  {
+   "id": 11,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.39,
+   "answer_chars": 1916
+  },
+  {
+   "id": 12,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.2,
+   "answer_chars": 2817
+  },
+  {
+   "id": 13,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 29.96,
+   "answer_chars": 2997
+  },
+  {
+   "id": 14,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.44,
+   "answer_chars": 3087
+  },
+  {
+   "id": 15,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 21.64,
+   "answer_chars": 2309
+  },
+  {
+   "id": 16,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.27,
+   "answer_chars": 2763
+  },
+  {
+   "id": 17,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 22.12,
+   "answer_chars": 1790
+  },
+  {
+   "id": 18,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 51.22,
+   "answer_chars": 1781
+  },
+  {
+   "id": 19,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 50.19,
+   "answer_chars": 2115
+  },
+  {
+   "id": 20,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 25.9,
+   "answer_chars": 2183
+  },
+  {
+   "id": 21,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 48.56,
+   "answer_chars": 3047
+  },
+  {
+   "id": 22,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 23.66,
+   "answer_chars": 2649
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+# gateway/config/litellm_config.yaml
+# Saksham LLM Layer — Claude model swap (13 Jul 2026)
+#
+# Same 3 aliases the codebase already calls (saksham-fast / saksham-smart /
+# saksham-judge) — gateway.py and llm_layer.py need ZERO changes. Only this
+# file changes.
+#
+# Model choice:
+#   saksham-fast   -> claude-haiku-4-5-20251001  (cheap, quick — simple lookups)
+#   saksham-smart  -> claude-sonnet-5            (reasoning-heavy: EXP/RCM/CMP)
+#   saksham-judge  -> claude-haiku-4-5-20251001  (grading is a simpler task
+#                     than drafting; haiku is cheaper and plenty accurate for
+#                     a grounding check. Bump to claude-sonnet-5 if you want
+#                     stricter judging and don't mind ~4x the judge cost.)
+#
+# What goes away with this swap (no code change needed, just stops firing):
+#   - the "reasoning:disabled" 400 dance and CoT-leak class entirely —
+#     Claude models don't split reasoning into a separate leaking channel
+#     the way gpt-oss-120b/20b did. The existing retry/escalation/caching
+#     logic in llm_layer.py becomes a no-op safety net, not a workaround.
+#   - the free-tier 20 req/min ceiling and its 429s — Anthropic API rate
+#     limits are per your usage tier, generally far higher; the --delay
+#     pacing in run_golden_tests.py can drop to --delay 0.
+#
+# What to watch: this is a PAID API — track cost via the Console. A full
+# golden run (~22 questions x ~2 calls) at Sonnet-5 draft + Haiku-4.5 judge
+# is inexpensive but not free; still cheaper to test than to demo-fail.
+
+model_list:
+  - model_name: saksham-fast
+    litellm_params:
+      model: anthropic/claude-haiku-4-5-20251001
+      api_key: os.environ/ANTHROPIC_API_KEY
+      max_tokens: 4096   # raised again from 3000 — see llm_layer.py's
+                         # finish_reason capture + auto-continuation logic,
+                         # which now catches and completes any residual cutoff
+      temperature: 0.1
+
+  - model_name: saksham-smart
+    litellm_params:
+      model: anthropic/claude-sonnet-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+      max_tokens: 4096   # raised again from 3000 — see llm_layer.py's
+                         # finish_reason capture + auto-continuation logic,
+                         # which now catches and completes any residual cutoff
+      temperature: 0.1
+
+  - model_name: saksham-judge
+    litellm_params:
+      model: anthropic/claude-haiku-4-5-20251001
+      api_key: os.environ/ANTHROPIC_API_KEY
+      max_tokens: 800
+      temperature: 0.0
+
+# No fallbacks block: the OpenRouter config's
+#   fallbacks: [{'saksham-smart': ['saksham-judge']}]
+# was misconfigured (a draft model falling back to the judge model doesn't
+# make sense) and was the source of the noisy "No fallback model group
+# found" errors in your logs whenever saksham-fast 400'd. Claude models are
+# reliable enough on a paid tier that no fallback chain is needed; llm_layer.py
+# already has its own retry-with-escalation logic at the application level,
+# which is the right place for this, not the proxy config.
+
+litellm_settings:
+  drop_params: true   # silently drops provider-incompatible params (e.g. a
+                       # stray "reasoning" key) instead of erroring — keeps
+                       # llm_layer.py's existing payload code working as-is

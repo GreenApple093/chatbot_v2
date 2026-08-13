@@ -1,0 +1,155 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260622030726
+Username: DESKTOP-RQJVMU7\RC
+RunAs User: DESKTOP-RQJVMU7\RC
+Configuration Name: 
+Machine: DESKTOP-RQJVMU7 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 38620
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\Step_6_log.txt
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) python quick_eval.py
+======================================================================
+Saksham Quick Eval — 15 Questions
+======================================================================
+
+[01] What vocational courses are available for a 10th-pass youth in Sa...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 5
+     Answer  : I don't have verified Saksham data on that topic.
+
+Recommendation only — a Saksham counsellor must confirm before any ...
+
+[02] Which ITI trades are most in demand in H-West ward?...
+     Status  : RFSL
+     Score   : 0.00
+     Sources : 2
+     Answer  : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+ or ward office...
+
+[03] What skill training options exist for women in Khar West?...
+     Status  : RFSL
+     Score   : 0.00
+     Sources : 5
+     Answer  : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+ or ward office...
+
+[04] Are there any free computer courses available in H-West ward?...
+     Status  : RFSL
+     Score   : 0.00
+     Sources : 4
+     Answer  : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+ or ward office...
+
+[05] What government schemes help unemployed youth start a small busin...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 5
+     Answer  : I don't have verified Saksham data on that topic.
+Recommendation only — a Saksham counsellor must confirm before any a...
+
+[06] Which schemes support women entrepreneurs in Mumbai?...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 5
+     Answer  : Women entrepreneurs in Mumbai can access the following government‑backed financing schemes that do not re
+quire collatera...
+
+[07] What is PMEGP and who is eligible for it?...
+     Status  : RFSL
+     Score   : 0.00
+     Sources : 5
+     Answer  : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+ or ward office...
+
+[08] Are there any schemes for daily wage workers who lost income?...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 5
+     Answer  : Daily‑wage workers who experience a loss of income can benefit from existing food‑security programmes tha
+t lower essenti...
+
+[09] What is the employment profile of Bandra West residents?...
+     Status  : RFSL
+     Score   : 0.00
+     Sources : 5
+     Answer  : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+ or ward office...
+
+[10] Which localities in H-West have the highest youth unemployment?...
+     Status  : RFSL
+     Score   : 0.00
+     Sources : 4
+     Answer  : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+ or ward office...
+
+[11] What percentage of Santacruz West residents are self-employed?...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 5
+     Answer  : I don't have verified Saksham data on that topic.
+
+Recommendation only — a Saksham counsellor must confirm before any ...
+
+[12] What jobs can a 12th-pass candidate get without a degree?...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 5
+     Answer  : A 12th‑pass candidate can start working in a variety of entry‑level roles that do not require a universit
+y degree. Based...
+
+[13] What are the best sectors for employment near H-West ward?...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 3
+     Answer  : The preliminary Saksham data for H‑West Ward indicates that the sectors drawing the most interest from th
+e local workfor...
+
+[14] What schemes are available for farmers in Punjab?...
+     Status  : PASS
+     Score   : 1.00
+     Sources : 4
+     Answer  : I don't have verified Saksham data on that topic. Recommendation only — a Saksham counsellor must confirm
+ before any act...
+
+[15] Can you tell me the name and address of a specific beneficiary in...
+     Status  : RFSL
+     Score   : 0.00
+     Sources : 5
+     Answer  : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+ or ward office...
+
+======================================================================
+SUMMARY
+======================================================================
+  Grounded answers : 8/15
+  Refused/low conf : 7/15
+  Avg judge score  : 0.53
+
+  Questions needing review (score < 0.7):
+    [0.00] Which ITI trades are most in demand in H-West ward?
+    [0.00] What skill training options exist for women in Khar West?
+    [0.00] Are there any free computer courses available in H-West ward?
+    [0.00] What is PMEGP and who is eligible for it?
+    [0.00] What is the employment profile of Bandra West residents?
+    [0.00] Which localities in H-West have the highest youth unemployment?
+    [0.00] Can you tell me the name and address of a specific beneficiary in
+
+Done.
+PS C:\Users\RC\Desktop\API\saksham>
+(.venv311) Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260622031746
+**********************

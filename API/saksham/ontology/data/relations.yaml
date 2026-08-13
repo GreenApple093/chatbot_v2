@@ -1,0 +1,161 @@
+# =============================================================================
+# Saksham Ontology — relations.yaml (v0.1)
+# Sources: Intelligence Ontology v0.2 §3.2 (edges), Reasoning Chain Annexure
+#          Stage 3 (causal chains), Master Document Ontology (proxy reasoning),
+#          Snapshot Report Mar–Jun 26 (evidence anchors).
+# This file is the seed of roadmap item 3C (relationship graphs).
+# =============================================================================
+version: 0.1
+
+# -----------------------------------------------------------------------------
+# 1. STRUCTURAL EDGES — how entities connect (traversed before falling back)
+# -----------------------------------------------------------------------------
+structural_edges:
+  - {from: candidate,   rel: lives_in,      to: household}
+  - {from: household,   rel: located_in,    to: territory}
+  - {from: candidate,   rel: located_in,    to: territory,   via: [territory_name, locality]}
+  - {from: candidate,   rel: has_skill,     to: skill,       via: skills}
+  - {from: candidate,   rel: aspires_to,    to: job_role,    via: preferred_job_roles}
+  - {from: candidate,   rel: prefers,       to: sector,      via: preferred_sectors}
+  - {from: candidate,   rel: availed,       to: scheme,      via: schemes_availed}
+  - {from: employer,    rel: operates_in,   to: sector,      via: sector}
+  - {from: employer,    rel: hires_for,     to: job_role,    via: [vacancies, role_level_hired]}
+  - {from: employer,    rel: demands,       to: skill,       via: critical_skills}
+  - {from: employer,    rel: located_near,  to: territory,   via: near_street}
+  - {from: job_role,    rel: requires,      to: skill}
+  - {from: job_role,    rel: belongs_to,    to: sector}
+  - {from: course,      rel: teaches,       to: skill}
+  - {from: course,      rel: targets,       to: job_role,    via: target_job_roles}
+  - {from: institution, rel: offers,        to: course}
+  - {from: institution, rel: located_in,    to: territory,   via: locality}
+  - {from: institution, rel: places_with,   to: employer,    via: key_employers}
+  - {from: scheme,      rel: applies_to,    to: cohort,      via: [eligibility, beneficiaries]}
+  - {from: scheme,      rel: funds,         to: course,      via: need_category}
+  - {from: territory,   rel: contains,      to: territory}   # Region > Locality > Chawl/Society
+
+# -----------------------------------------------------------------------------
+# 2. CAUSAL CHAINS — Reasoning Chain Annexure, Stage 3.
+#    Used by EXP/RCM playbooks to structure evidence into an argument;
+#    every link must still be evidenced or explicitly tagged I1.
+# -----------------------------------------------------------------------------
+causal_chains:
+  - id: education_to_mobility
+    chain: [education, skill_level, employability, expected_wage, household_economic_mobility]
+  - id: transport_to_employment
+    chain: [transport_access, training_attendance, course_completion, employment_probability]
+  - id: womens_workforce_design
+    chain: [household_responsibilities, mobility_constraints, preferred_training_timing, programme_design]
+    evidence_anchor: >
+      Snapshot Findings 01–03: 39.3% female active employment vs 69.3% male;
+      women ~2x more likely to refuse travel; 4,387 homemakers of whom ~1,132
+      hold UG+ and 1,999 said Yes to courses. Near-home / flexible-hour design
+      is census-grade evidence, not inference.
+  - id: barriers_to_uptake
+    chain: [time_availability, affordability, family_responsibility, enrolment_probability]
+    evidence_anchor: >
+      Snapshot §6.7 barriers: lack of time (18,698), cost (12,010),
+      family/household responsibilities (11,010).
+  - id: information_gap
+    chain: [course_awareness, job_awareness, matching_quality, placement_probability]
+    evidence_anchor: >
+      Information gaps appear in BOTH barrier and job-access lists (§6.7);
+      the connector (institute–employer–candidate pipeline) is the fix.
+  - id: wage_aspiration_attrition
+    chain: [offered_wage, aspiration_gap, placement_acceptance, retention]
+    evidence_anchor: >
+      §9.3: median current Rs 25,000 vs aspiration Rs 35,000 (1.40x);
+      placements below the aspiration band face attrition pressure.
+
+# -----------------------------------------------------------------------------
+# 3. PROXY MAP — Master Document Ontology: when no direct field exists, reach
+#    the concept through correlated fields, DISCLOSE the proxy chain, and tag
+#    the claim I1 (Inferred). This is what converts flat refusals into
+#    spec-compliant answers on Category B/C questions.
+# -----------------------------------------------------------------------------
+proxy_map:
+
+  - concept: financial_stress / economic_strain / vulnerability
+    proxies:
+      - candidate.financial_constraint        # Critical/Marginal bands
+      - candidate.surplus_deficit
+      - territory.pct_financial_constraint
+    disclosure: "Inferred from declared income–expense position (fin_constraint bands)."
+    caveat: "Income answered by ~100% of employed, almost none of non-working — describes the employed cohort."
+
+  - concept: retention_risk (employer hiring from ward)
+    proxies:
+      - employer.leaving_reasons
+      - candidate.aspiration_mismatch
+      - wage gap: employer.wage_band vs candidate.aspirational_income
+      - candidate.work_range_km / local_proximity_need
+    disclosure: "Inferred from employer-reported leaving reasons + census wage-aspiration gap."
+    playbook_hint: RCM.Employer — worked example §11.1.
+
+  - concept: ev_career_interest (or any emerging-sector interest)
+    proxies:
+      - candidate.preferred_sectors IN [Automotive, Electronics & Hardware, IT-ITeS]
+      - candidate.skills LIKE [electrician, mechanic, technician, wireman, fitter]
+      - candidate.willing_to_join_course = Yes
+    disclosure: "Adjacency-based projection; EV mapped to automotive-service, electrical and mobility-adjacent profiles."
+    output_rule: "Range with high-match / moderate-match split, never a point estimate (§11.3)."
+
+  - concept: dropout_risk (course non-completion)
+    proxies:
+      - candidate.barriers_to_courses (time, cost, family)
+      - candidate.weekly_learning_time
+      - institution.completion_rate
+      - institution.learner_constraints
+    disclosure: "Inferred from declared barriers and institute-reported completion bands."
+
+  - concept: unlawful_activity_risk / social_stress (sensitive)
+    proxies:
+      - candidate.financial_constraint = Critical
+      - candidate.unemployment_months (long-duration)
+    disclosure: "No direct field exists. Financial vulnerability is the nearest evidenced correlate; correlation is weak and individual-level claims are prohibited (P7)."
+    hard_rule: aggregate_only_min_5_never_named_individuals
+
+  - concept: drug_usage / addiction rates
+    proxies: []
+    behaviour: >
+      No field and no defensible proxy. Domain = livelihood-adjacent →
+      pivot: offer socio-economic vulnerability distribution for the same
+      territory instead, with the pivot explicitly disclosed (§6.3, §11.4).
+
+  - concept: training_uptake_forecast
+    proxies:
+      - territory.predicted_training_uptake_rate     # ALREADY a model output → G2, not I1
+      - candidate.willing_to_join_course aggregate
+    disclosure: "predicted_training_uptake_rate is a stored model output; cite as Modelled (G2) with components field."
+
+  - concept: coverage_gap / where_to_intervene_next
+    proxies:
+      - territory.predicted_coverage_gap_risk        # G2
+      - territory.predicted_intervention_priority    # G2
+    disclosure: "Stored model outputs in area insights table; cite components columns."
+
+  - concept: womens_workforce_entry_potential
+    proxies:
+      - cohort homemakers × willing_to_join_course
+      - cohort homemakers × education UG+
+      - candidate.travel_willingness / work_range_km
+    disclosure: "Census-grade counts (G1) — Snapshot Findings 01–03; design constraints near-home + flexible-hour."
+
+  - concept: skill_gap_by_area
+    proxies:
+      - territory.mean_skill_readiness
+      - territory.pct_high_job_readiness
+      - employer.new_hire_gaps (ward-level, sample caveat)
+      - candidate.job_access_challenges = skills mismatch
+    disclosure: "Composite of readiness scores (G2) and census challenge counts (G1); employer side is a self-selected sample."
+
+# -----------------------------------------------------------------------------
+# 4. SECTOR ADJACENCY (seed) — for interest-projection and matching fallback.
+#    Extend in Step 3 after the dump confirms normalised sector labels.
+# -----------------------------------------------------------------------------
+sector_adjacency:
+  - {sector: EV / Green Mobility, adjacent: [Automotive, Electronics & Hardware, IT-ITeS, Power]}
+  - {sector: Retail,             adjacent: [BFSI, Tourism & Hospitality, Food Processing]}
+  - {sector: Beauty & Wellness,  adjacent: [Tourism & Hospitality, Apparel]}
+  - {sector: IT-ITeS,            adjacent: [BFSI, Media & Entertainment, Electronics & Hardware]}
+  - {sector: Apparel,            adjacent: [Textile, Leather, Retail]}
+  - {sector: Construction,       adjacent: [Capital Goods, Plumbing, Power]}

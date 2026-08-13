@@ -1,0 +1,53 @@
+# ── Secrets — never commit these ────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*credentials*.json
+
+# Historical build docs found to contain a live OpenRouter API key
+# (verified via full-tree scan — rotate this key regardless of git status)
+API/documentation/02_Enterprise_LLM_Layer_Build/Step 0/OPENROUTER_API_KEY.txt
+API/documentation/02_Enterprise_LLM_Layer_Build/Step 1/step1_verify_models.py
+API/documentation/02_Enterprise_LLM_Layer_Build/Step 2/Step_2_log.txt
+API/documentation/03_API_Gateway_Build/Step 1/Step_1_Part_A_log.txt
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv*/
+*.egg-info/
+
+# ── Node / Next.js ───────────────────────────────────────────────────────────
+node_modules/
+.next/
+/out/
+/build
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── Generated / build artifacts (regenerable from source data) ─────────────
+vectordb/
+*.sqlite
+*.sqlite3
+*.db
+logs/
+*.log
+
+# ── Backup/scratch files ────────────────────────────────────────────────────
+*.bak
+*.tmp
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+.vercel

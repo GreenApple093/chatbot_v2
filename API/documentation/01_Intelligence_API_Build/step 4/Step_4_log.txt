@@ -1,0 +1,64 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260620012559
+Username: DESKTOP-RQJVMU7\RC
+RunAs User: DESKTOP-RQJVMU7\RC
+Configuration Name: 
+Machine: DESKTOP-RQJVMU7 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 41232
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\Step_4_log.txt
+PS C:\Users\RC\Desktop\API\saksham> .venv\Scripts\python.exe run_test_lookups.py
+C:\Users\RC\Desktop\API\saksham\run_test_lookups.py:4: SyntaxWarning: "\S" is an invalid escape sequence. Such sequences
+ will not work in the future. Did you mean "\\S"? A raw string is also an option.
+  .venv\Scripts\python.exe run_test_lookups.py
+Loading files...
+  Schemes   : 40
+  Territories: 108
+
+── Test 1: All active schemes ───────────────────────────────
+  Active schemes: 40
+  First 3: ['DAKSH Maharashtra', 'Annasaheb Patil Economically Backward Development Corporation APAM', 'CGTMSE']
+
+── Test 2: Entrepreneurship schemes ─────────────────────────
+  Found: 5
+  SM002 — Annasaheb Patil Economically Backward Development Corporation APAM
+  SM007 — Chief Minister Employment Generation Programme CMEGP
+  SM008 — Prime Minister Employment Generation Programme PMEGP
+  SM009 — Maharashtra State Innovation Society MSInS
+  SM030 — Punyashlok Ahilyadevi Holkar Women Startup Scheme
+
+── Test 3: National-level schemes ───────────────────────────
+  Found: 23
+
+── Test 4: Territory T1 ─────────────────────────────────────
+  Locality    : MSEB Colony, Santacruz West
+  Settlement  : Colony / Staff Quarters
+  n_surveyed  : 265
+  Skilling Yes: 60%
+  Top sectors :
+  Employment  : salaried=47%  unemployed=5%
+
+── Test 5: Privacy mask check (Low-tier territories) ────────
+  Low-tier territories: 17
+  Sample: T48 — n_surveyed=28
+  Would be masked: True
+
+── Test 6: Invalid territory code ───────────────────────────
+  T999 found: 0 rows (expected 0)
+
+✅ Step 4 lookups verified. Ready for Step 5.
+PS C:\Users\RC\Desktop\API\saksham> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260620012655
+**********************

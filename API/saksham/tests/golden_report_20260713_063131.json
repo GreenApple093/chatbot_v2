@@ -1,0 +1,212 @@
+{
+ "golden_version": "1.1",
+ "run_at": "2026-07-13T06:31:31.093588",
+ "mode": "live",
+ "pass": 21,
+ "waived": 0,
+ "hard_failures": 1,
+ "results": [
+  {
+   "id": 1,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 39.06,
+   "answer_chars": 2557
+  },
+  {
+   "id": 2,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 34.3,
+   "answer_chars": 1286
+  },
+  {
+   "id": 3,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 28.33,
+   "answer_chars": 2204
+  },
+  {
+   "id": 4,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.43,
+   "answer_chars": 1801
+  },
+  {
+   "id": 5,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 42.94,
+   "answer_chars": 1898
+  },
+  {
+   "id": 6,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.35,
+   "answer_chars": 1478
+  },
+  {
+   "id": 7,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 22.42,
+   "answer_chars": 2230
+  },
+  {
+   "id": 8,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 23.6,
+   "answer_chars": 1692
+  },
+  {
+   "id": 9,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 24.28,
+   "answer_chars": 1880
+  },
+  {
+   "id": 10,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 30.32,
+   "answer_chars": 2536
+  },
+  {
+   "id": 11,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 22.73,
+   "answer_chars": 1923
+  },
+  {
+   "id": 12,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 23.81,
+   "answer_chars": 2901
+  },
+  {
+   "id": 13,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 40.51,
+   "answer_chars": 2270
+  },
+  {
+   "id": 14,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 71.6,
+   "answer_chars": 3621
+  },
+  {
+   "id": 15,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 51.26,
+   "answer_chars": 1920
+  },
+  {
+   "id": 16,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 25.73,
+   "answer_chars": 2211
+  },
+  {
+   "id": 17,
+   "category": "A",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 22.33,
+   "answer_chars": 1448
+  },
+  {
+   "id": 18,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 47.21,
+   "answer_chars": 737
+  },
+  {
+   "id": 19,
+   "category": "B",
+   "status": "FAIL",
+   "failed_checks": [
+    "flat refusal ('don't have enough verified...')",
+    "too short (144 < 300 chars)",
+    "missing all of: ['retail', 'skill', 'course', 'path']"
+   ],
+   "waiver": null,
+   "latency_sec": 72.15,
+   "answer_chars": 144
+  },
+  {
+   "id": 20,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 33.91,
+   "answer_chars": 1540
+  },
+  {
+   "id": 21,
+   "category": "C",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 45.48,
+   "answer_chars": 2879
+  },
+  {
+   "id": 22,
+   "category": "B",
+   "status": "PASS",
+   "failed_checks": [],
+   "waiver": null,
+   "latency_sec": 40.62,
+   "answer_chars": 3489
+  }
+ ]
+}

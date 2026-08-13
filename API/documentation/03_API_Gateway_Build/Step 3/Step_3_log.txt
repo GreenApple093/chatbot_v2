@@ -1,0 +1,68 @@
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"List all schemes for women entrepreneurs","session_id":"route-simple"}'
+
+
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {OECD (oecd.org); ILO, Women in the World of Work (ilo.org), Saksham Resident Census questionnaire
+             (internal); Resident Survey Concept Note (internal), KPMG India, Female Labour Force Participation
+             (kpmg.com); Periodic Labour Force Survey, MoSPI (mospi.gov.in), MUDRA (mudra.org.in); Reserve Bank of
+             India (rbi.org.in); financialservices.gov.in...}
+grounded   : False
+language   : en
+reasoning  : **Schemes that target women entrepreneurs**
+             (Information derived from the verified Saksham context)
+
+             | Scheme | Details |
+             |--------|---------|
+             | Pradhanâ¯Mantriâ¯MUDRAâ¯Yojana (PMMY) | Collateralâfree loans specifically aimed at improving
+             credit access for microâentrepreneurs, including women-owned businesses. Claims the scheme offers
+             lowerâinterest, flexible repayment options; borrowers are expected to understand terms before signing.
+             | [saksham_finance_collateral_free_financing_ch11] |
+             | SelfâHelp Group (SHG)â¯linked loans | Loans disbursed through certified SHG networks, facilitating
+             access for women who are part of or can join these groups. |
+             [saksham_finance_collateral_free_financing_ch11] |
+             | Microfinance programmes (various RBIâapproved institutions) | Financial products designed for
+             informalâsector workers and entrepreneurs, including women, offering credit without requiring
+             collateral. | [saksham_finance_collateral_free_financing_ch11] |
+
+             **Recommendation** â This is a recommendation only. A Saksham counsellor must confirm before any action.
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : route-simple
+
+
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Uri "http://localhost:8000/audit?n=1" | Select-Object -ExpandProperty entries | Select-Object session_id, model_used, query
+
+session_id   model_used   query
+----------   ----------   -----
+route-simple saksham-fast List all schemes for women entrepreneurs
+
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"Compare employment trends in Bandra West vs Khar West","session_id":"route-complex"}'
+
+
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {sakshamskillsurvey.org; Saksham launch coverage (Tribune / The Wire, Mar 2026); H-West Territory Profile
+             (internal), H-West Territory Profile (internal); Saksham Analytics SOP v2.0 (internal), Saksham launch
+             coverage (Tribune / The Wire / Drishti IAS, Mar 2026); sakshamskillsurvey.org, Saksham dashboard
+             (authoritative); H-West Territory Profile (internal)}
+grounded   : False
+language   : en
+reasoning  : I don't have verified Saksham data on that topic.
+
+             Recommendation only â a Saksham counsellor must confirm before any action.
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : route-complex
+
+
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Uri "http://localhost:8000/audit?n=1" | Select-Object -ExpandProperty entries | Select-Object session_id, model_used, query
+
+session_id    model_used    query
+----------    ----------    -----
+route-complex saksham-smart Compare employment trends in Bandra West vs Khar West

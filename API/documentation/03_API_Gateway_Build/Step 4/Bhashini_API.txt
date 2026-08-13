@@ -1,0 +1,7 @@
+Service Details
+
+App Name for API Key: saksham_chatbot
+Service Domain: Sovereignty
+Type of Service Required: ASR (Automatic Speech Recognition), NMT (Neural Machine Translation), TTS (Text-to-Speech), Transliteration, OCR (Optical Character Recognition), TLD (Text Language Detection), ALD (Audio Language Detection), ITN (Interactive Text Normalization), Punctuation, VAD (Voice Activity Detection), PF (Profanity Filter), Denoiser, NER (Name Entity Recognition), GC (Gender Classification), TN (Text Normalization)
+Languages: Assamese, Bengali, Bhojpuri, English, Bodo, Hindi, Kannada, Konkani, Gujarati, Kashmiri, Maithili, Malayalam, Manipuri, Marathi, Nepali, Dogri, Odia, Punjabi, Sanskrit, Sindhi, Santhali, Tamil, Telugu, Urdu, Rajasthani, Sinhala
+

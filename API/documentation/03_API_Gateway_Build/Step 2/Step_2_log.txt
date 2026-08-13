@@ -1,0 +1,42 @@
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Method POST -Uri http://localhost:8000/chat `
+>>   -ContentType "application/json" `
+>>   -Body '{"message":"List schemes for women entrepreneurs","session_id":"audit-test"}'
+
+
+answer     : I don't have enough verified Saksham data to answer that confidently. Please consult a Saksham counsellor
+             or ward officer for accurate guidance.
+sources    : {MUDRA (mudra.org.in); Reserve Bank of India (rbi.org.in); financialservices.gov.in, OECD (oecd.org);
+             ILO, Women in the World of Work (ilo.org), KPMG India, Female Labour Force Participation (kpmg.com);
+             Periodic Labour Force Survey, MoSPI (mospi.gov.in), National Apprenticeship Promotion Scheme, MSDE
+             (msde.gov.in / apprenticeshipindia.gov.in); Ministry of Skill Development & Entrepreneurship
+             (msde.gov.in)...}
+grounded   : False
+language   : en
+reasoning  : Here are the schemes that the verified Saksham data mentions as being available to women entrepreneurs:
+
+             - **Pradhan Mantri MUDRA Yojana (PMMY)** â a collateralâfree loan programme that targets
+             microâentrepreneurs, selfâemployed persons and small business owners, including women
+             entrepreneurs.â¯[saksham_finance_collateral_free_financing_ch11]
+
+             - **SelfâHelpâGroup (SHG)âlinked loans** â credit facilities provided through registered SHGs,
+             often used by womenâled groups to start or expand
+             businesses.â¯[saksham_finance_collateral_free_financing_ch11]
+
+             - **Microâfinance programmes** â financial products offered by microâfinance institutions that do
+             not require collateral and aim to improve credit access for vulnerable and womenâentrepreneur
+             segments.â¯[saksham_finance_collateral_free_financing_ch11]
+
+             These schemes are designed to improve credit access for women entrepreneurs without the need for pledged
+             assets.
+
+             **Recommendation only â a Saksham counsellor must confirm before any action.**
+check      : @{grounded=False; unsupported=System.Object[]; score=0.0}
+session_id : audit-test
+
+
+
+(.venv311) PS C:\Users\RC\Desktop\API\saksham> Invoke-RestMethod -Uri "http://localhost:8000/audit?n=1"
+
+entries
+-------
+{@{session_id=audit-test; query=List schemes for women entrepreneurs; answer=I don't have enough verified Saksham da...
